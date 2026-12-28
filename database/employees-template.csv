@@ -1,0 +1,3 @@
+name,email,phone,department,designation,managerEmail,role
+Asha Rao,asha@example.com,9000000000,Engineering,Department Head,,MANAGER
+Ravi Shah,ravi@example.com,9000000001,Engineering,Senior Developer,asha@example.com,EMPLOYEE
