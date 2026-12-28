@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Workspace | CoreHR</title>
+
+    <link rel="stylesheet" href="../css/manager.css">
+    <link rel="stylesheet" href="../css/manager-dashboard.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">C</div>
+            <div class="company-info">
+                <h2>CoreHR</h2>
+                <p>Manager Portal</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="team.html">My Team</a>
+            <a href="leave_approval.html">Leave Approvals</a>
+            <a href="calendar.html">Team Calendar</a>
+            <a href="workspace.html" class="active">My Workspace</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="profile-avatar">M</div>
+                <div>
+                    <strong>Manager</strong>
+                    <p>Department Manager</p>
+                </div>
+            </div>
+            <a href="../index.html" class="logout-link">Sign Out</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>My Workspace</h2>
+                <p>Manage your tasks and work activities</p>
+            </div>
+            <div class="topbar-right">
+                <button class="topbar-notification"
+                    onclick="window.location.href='notifications.html'">
+                    Notifications
+                </button>
+                <div class="topbar-profile">M</div>
+            </div>
+        </header>
+
+        <section class="dashboard-page">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">PERSONAL WORKSPACE</span>
+                    <h1>Welcome to Your Workspace</h1>
+                    <p>Organize tasks, track progress and stay productive.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-blue">▤</div>
+                    <div>
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-orange">◷</div>
+                    <div>
+                        <p>Pending Tasks</p>
+                        <h2 id="pendingTasks">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-purple">✓</div>
+                    <div>
+                        <p>Completed Tasks</p>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Create and manage your work tasks</p>
+                    </div>
+                </div>
+
+                <form id="taskForm" class="task-form">
+                    <input type="text" id="taskInput"
+                        placeholder="Enter a new task..." required>
+
+                    <input type="date" id="taskDate" required>
+
+                    <button type="submit">Add Task</button>
+                </form>
+
+                <div class="workspace-filters">
+                    <select id="taskFilter">
+                        <option value="All">All Tasks</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div id="taskList"></div>
+
+                <p id="noTasks"
+                    style="display:none; text-align:center; padding:20px;">
+                    No tasks found.
+                </p>
+
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="../js/workspace-data.js"></script>
+<script src="../js/workspace.js"></script>
+
+</body>
+</html>

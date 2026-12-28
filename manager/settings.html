@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | CoreHR</title>
+
+    <link rel="stylesheet" href="../css/manager.css">
+    <link rel="stylesheet" href="../css/manager-dashboard.css">
+    <link rel="stylesheet" href="../css/settings.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">C</div>
+            <div class="company-info">
+                <h2>CoreHR</h2>
+                <p>Manager Portal</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="team.html">My Team</a>
+            <a href="leave_approval.html">Leave Approvals</a>
+            <a href="calendar.html">Team Calendar</a>
+            <a href="workspace.html">My Workspace</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="settings.html" class="active">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="profile-avatar">M</div>
+                <div>
+                    <strong>Manager</strong>
+                    <p>Department Manager</p>
+                </div>
+            </div>
+            <a href="../index.html" class="logout-link">Sign Out</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Settings</h2>
+                <p>Manage your profile and preferences</p>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-profile">M</div>
+            </div>
+        </header>
+
+        <section class="dashboard-page">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">ACCOUNT PREFERENCES</span>
+                    <h1>Settings</h1>
+                    <p>Update your personal information and account preferences.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-card settings-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Profile Information</h2>
+                        <p>Manage your manager account details</p>
+                    </div>
+                </div>
+
+                <form id="settingsForm">
+
+                    <div class="settings-grid">
+
+                        <div class="settings-field">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" value="Manager">
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" value="manager@corehr.com">
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter phone number">
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="employeeId">Employee ID</label>
+                            <input type="text" id="employeeId" value="MGR001" readonly>
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="department">Department</label>
+                            <input type="text" id="department" value="Management">
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="designation">Designation</label>
+                            <input type="text" id="designation" value="Department Manager">
+                        </div>
+
+                    </div>
+
+                    <div class="settings-divider"></div>
+
+                    <h3>Preferences</h3>
+
+                    <div class="settings-field">
+                        <label for="language">Language</label>
+                        <select id="language">
+                            <option value="English">English</option>
+                            <option value="Hindi">Hindi</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-toggle">
+                        <div>
+                            <strong>Email Notifications</strong>
+                            <p>Receive updates through email</p>
+                        </div>
+                        <input type="checkbox" id="emailNotifications" checked>
+                    </div>
+
+                    <div class="settings-toggle">
+                        <div>
+                            <strong>Leave Alerts</strong>
+                            <p>Receive alerts for new leave requests</p>
+                        </div>
+                        <input type="checkbox" id="leaveAlerts" checked>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button type="submit" class="save-settings">
+                            Save Changes
+                        </button>
+
+                        <button type="reset" class="reset-settings">
+                            Reset
+                        </button>
+                    </div>
+
+                    <p id="settingsMessage"></p>
+
+                </form>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="../js/settings.js"></script>
+
+</body>
+</html>

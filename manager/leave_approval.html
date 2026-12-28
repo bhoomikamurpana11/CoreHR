@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leave Approvals | CoreHR</title>
+
+    <link rel="stylesheet" href="../css/manager.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <h2>CoreHR</h2>
+            <p>Human Resource Portal</p>
+        </div>
+
+        <div class="company-info">
+            <h3>Nexora Technologies</h3>
+            <p>Manager Workspace</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+
+            <a href="team.html" class="nav-link">My Team</a>
+
+            <a href="leave_approval.html" class="nav-link active">
+                Leave Approvals
+            </a>
+
+            <!-- <a href="#" class="nav-link">Expense Approvals</a> -->
+
+            <a href="#" class="nav-link">Team Calendar</a>
+
+            <a href="#" class="nav-link">My Workspace</a>
+
+            <a href="#" class="nav-link">Notifications</a>
+
+            <a href="#" class="nav-link">Settings</a>
+        </nav>
+
+        <a href="../index.html" class="signout-btn">Sign Out</a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">Manager / Leave Approvals</p>
+                <h2>Leave Approvals</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <input
+                    type="text"
+                    class="search-box"
+                    id="leaveSearch"
+                    placeholder="Search leave requests..."
+                >
+
+                <button class="notification-btn">🔔</button>
+
+                <div class="profile">
+
+                    <div class="avatar">RM</div>
+
+                    <div>
+                        <h4>Rahul Mehta</h4>
+                        <p>Manager</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <main class="dashboard-container">
+
+            <section class="welcome-section">
+
+                <div>
+                    <h1>Leave Requests</h1>
+                    <p>Review and manage leave applications from your team.</p>
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Requests</p>
+                    <h2 id="totalRequests">0</h2>
+                    <span>All applications</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending Requests</p>
+                    <h2 id="pendingRequests">0</h2>
+                    <span>Awaiting your decision</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Approved Requests</p>
+                    <h2 id="approvedRequests">0</h2>
+                    <span>Approved applications</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Rejected Requests</p>
+                    <h2 id="rejectedRequests">0</h2>
+                    <span>Rejected applications</span>
+                </div>
+
+            </section>
+
+
+            <!-- LEAVE REQUEST TABLE -->
+
+            <section class="dashboard-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>All Leave Applications</h2>
+                        <p>Review employee leave requests</p>
+                    </div>
+
+                    <select id="leaveStatusFilter">
+
+                        <option value="all">All Requests</option>
+
+                        <option value="Pending">Pending</option>
+
+                        <option value="Approved">Approved</option>
+
+                        <option value="Rejected">Rejected</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Employee</th>
+                                <th>Leave Type</th>
+                                <th>From Date</th>
+                                <th>To Date</th>
+                                <th>Days</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="leaveTable">
+
+                            <!-- JavaScript displays requests here -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="noLeaveRequests" style="display:none; padding:20px;">
+                    No leave requests found.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/leave_data.js"></script>
+    <script src="../js/leave_approvals.js"></script>
+
+</body>
+
+</html>

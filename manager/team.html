@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Team | CoreHR</title>
+
+    <link rel="stylesheet" href="../css/manager.css">
+    <link rel="stylesheet" href="../css/manager-dashboard.css">
+    <link rel="stylesheet" href="../css/team.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">C</div>
+            <div class="company-info">
+                <h2>CoreHR</h2>
+                <p>Manager Portal</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html">Dashboard</a>
+            <a href="team.html" class="active">My Team</a>
+            <a href="leave_approval.html">Leave Approvals</a>
+            <a href="calendar.html">Team Calendar</a>
+            <a href="workspace.html">My Workspace</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="profile-avatar">M</div>
+                <div>
+                    <strong>Manager</strong>
+                    <p>Department Manager</p>
+                </div>
+            </div>
+            <a href="../index.html" class="logout-link">Sign Out</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>My Team</h2>
+                <p>Manage and view your team members</p>
+            </div>
+            <div class="topbar-right">
+                <button class="topbar-notification"
+                    onclick="window.location.href='notifications.html'">
+                    Notifications
+                </button>
+                <div class="topbar-profile">M</div>
+            </div>
+        </header>
+
+        <section class="dashboard-page">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">TEAM OVERVIEW</span>
+                    <h1>Your Team</h1>
+                    <p>Monitor employee details, departments and availability.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-blue">👥</div>
+                    <div>
+                        <p>Total Members</p>
+                        <h2 id="totalMembers">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-purple">✓</div>
+                    <div>
+                        <p>Active Members</p>
+                        <h2 id="activeMembers">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-orange">◷</div>
+                    <div>
+                        <p>On Leave</p>
+                        <h2 id="onLeaveMembers">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-blue">▦</div>
+                    <div>
+                        <p>Departments</p>
+                        <h2 id="totalDepartments">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Team Members</h2>
+                        <p>Search and view your employees</p>
+                    </div>
+                </div>
+
+                <div class="team-filters">
+                    <input type="text" id="teamSearch"
+                        placeholder="Search by name, ID or department...">
+
+                    <select id="statusFilter">
+                        <option value="All">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="On Leave">On Leave</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Designation</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="teamTable"></tbody>
+                    </table>
+                </div>
+
+                <p id="noEmployees" style="display:none; text-align:center; padding:20px;">
+                    No team members found.
+                </p>
+
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="../js/team-data.js"></script>
+<script src="../js/team.js"></script>
+
+</body>
+</html>

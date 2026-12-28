@@ -1,0 +1,119 @@
+
+.leave-filters {
+    display: flex;
+    gap: 15px;
+    margin: 22px 0;
+    flex-wrap: wrap;
+}
+
+.leave-filters input,
+.leave-filters select {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+.leave-filters input {
+    flex: 1;
+    min-width: 220px;
+    outline: none;
+}
+
+.leave-filters input:focus,
+.leave-filters select:focus {
+    border-color: #5267df;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-wrapper table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+.table-wrapper th {
+    background: #f5f6fa;
+    color: #555;
+    padding: 14px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.table-wrapper td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.table-wrapper tr:hover {
+    background: #fafbff;
+}
+
+.leave-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.leave-status.pending {
+    background: #fff2df;
+    color: #c27b16;
+}
+
+.leave-status.approved {
+    background: #e5f8ed;
+    color: #16834b;
+}
+
+.leave-status.rejected {
+    background: #ffe8e8;
+    color: #d13d3d;
+}
+
+.approve-btn,
+.reject-btn {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin: 2px;
+}
+
+.approve-btn {
+    background: #e5f8ed;
+    color: #16834b;
+}
+
+.reject-btn {
+    background: #ffe8e8;
+    color: #d13d3d;
+}
+
+.approve-btn:hover {
+    background: #16834b;
+    color: white;
+}
+
+.reject-btn:hover {
+    background: #d13d3d;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .leave-filters {
+        flex-direction: column;
+    }
+
+    .leave-filters input,
+    .leave-filters select {
+        width: 100%;
+    }
+}

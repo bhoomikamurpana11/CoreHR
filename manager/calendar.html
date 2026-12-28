@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Calendar | CoreHR</title>
+
+    <link rel="stylesheet" href="../css/manager.css">
+    <link rel="stylesheet" href="../css/manager-dashboard.css">
+    <link rel="stylesheet" href="../css/calendar.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">C</div>
+            <div class="company-info">
+                <h2>CoreHR</h2>
+                <p>Manager Portal</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="team.html">My Team</a>
+            <a href="leave_approval.html">Leave Approvals</a>
+            <a href="calendar.html" class="active">Team Calendar</a>
+            <a href="workspace.html">My Workspace</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="profile-avatar">M</div>
+                <div>
+                    <strong>Manager</strong>
+                    <p>Department Manager</p>
+                </div>
+            </div>
+            <a href="../index.html" class="logout-link">Sign Out</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Team Calendar</h2>
+                <p>Track team leaves, holidays and events</p>
+            </div>
+            <div class="topbar-right">
+                <button class="topbar-notification"
+                    onclick="window.location.href='notifications.html'">
+                    Notifications
+                </button>
+                <div class="topbar-profile">M</div>
+            </div>
+        </header>
+
+        <section class="dashboard-page">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">TEAM SCHEDULE</span>
+                    <h1>Team Calendar</h1>
+                    <p>Stay updated with employee availability and important dates.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-blue">◷</div>
+                    <div>
+                        <p>Today's Leaves</p>
+                        <h2 id="todayLeaves">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-orange">▤</div>
+                    <div>
+                        <p>Upcoming Leaves</p>
+                        <h2 id="upcomingLeaves">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-purple">★</div>
+                    <div>
+                        <p>Total Events</p>
+                        <h2 id="totalEvents">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="calendar-header">
+                    <h2 id="calendarMonth">December 2026</h2>
+
+                    <div class="calendar-controls">
+                        <button id="prevMonth">‹</button>
+                        <button id="todayButton">Today</button>
+                        <button id="nextMonth">›</button>
+                    </div>
+                </div>
+
+                <div class="calendar-legend">
+                    <span><i class="legend-dot leave-dot"></i> Employee Leave</span>
+                    <span><i class="legend-dot event-dot"></i> Team Event</span>
+                    <span><i class="legend-dot holiday-dot"></i> Holiday</span>
+                </div>
+
+                <div class="calendar-grid">
+                    <div class="calendar-day-name">Sun</div>
+                    <div class="calendar-day-name">Mon</div>
+                    <div class="calendar-day-name">Tue</div>
+                    <div class="calendar-day-name">Wed</div>
+                    <div class="calendar-day-name">Thu</div>
+                    <div class="calendar-day-name">Fri</div>
+                    <div class="calendar-day-name">Sat</div>
+
+                    <div id="calendarDates" class="calendar-dates"></div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-heading">
+                    <div>
+                        <h2>Upcoming Activities</h2>
+                        <p>Leaves and events scheduled for your team</p>
+                    </div>
+                </div>
+
+                <input type="text" id="calendarSearch"
+                    placeholder="Search employee or event..."
+                    class="calendar-search">
+
+                <div id="upcomingActivities"></div>
+
+                <p id="noActivities"
+                    style="display:none; text-align:center; padding:20px;">
+                    No upcoming activities found.
+                </p>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="../js/calendar-data.js"></script>
+<script src="../js/calendar.js"></script>
+
+</body>
+</html>
