@@ -1,20 +1,284 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Manager Dashboard | CoreHR</title>
+
+    <link rel="stylesheet" href="../css/manager.css">
+    <link rel="stylesheet" href="../css/manager-dashboard.css">
 </head>
+
 <body>
-    
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>Core<span>HR</span></h2>
+            <p>Human Resource Portal</p>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="active"><span>▦</span>Dashboard</a>
+            <a href="team.html"><span>♧</span>My Team</a>
+            <a href="leave_approval.html"><span>▤</span>Leave Approvals</a>
+            <a href="calendar.html"><span>▦</span>Team Calendar</a>
+            <a href="workspace.html"><span>▣</span>My Workspace</a>
+            <a href="notifications.html">
+                <span>♢</span>Notifications
+                <span class="notification-badge">3</span>
+            </a>
+            <a href="settings.html"><span>⚙</span>Settings</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="profile-avatar">RM</div>
+                <div>
+                    <h4>Rahul Mehta</h4>
+                    <p>Manager</p>
+                </div>
+            </div>
+
+            <a href="../index.html" class="logout-link">↪ Sign Out</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Manager Dashboard</h2>
+                <p>Welcome to your management workspace.</p>
+            </div>
+
+            <div class="topbar-right">
+                <a href="notifications.html" class="topbar-notification">♢<span></span></a>
+
+                <div class="topbar-profile">
+                    <div class="profile-avatar">RM</div>
+                    <div>
+                        <strong>Rahul Mehta</strong>
+                        <small>Manager</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-page">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">MANAGER OVERVIEW</span>
+                    <h1>Good day, Rahul!</h1>
+                    <p>Here's what's happening with your team. Stay updated and manage your daily activities.</p>
+                    <a href="team.html" class="welcome-button">Explore My Team →</a>
+                </div>
+
+                <div class="welcome-illustration">
+                    <div class="illustration-circle"><span>♧</span></div>
+                </div>
+            </div>
+
+            <div class="section-title-row">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Your team's current status at a glance.</p>
+                </div>
+                <div class="current-date" id="currentDate"></div>
+            </div>
+
+            <div class="dashboard-stats">
+
+                <a href="team.html" class="stat-card">
+                    <div class="stat-icon stat-blue">♧</div>
+                    <div>
+                        <p>Direct Reports</p>
+                        <h2>03</h2>
+                        <small>Team members</small>
+                    </div>
+                    <span class="stat-arrow">→</span>
+                </a>
+
+                <a href="leave_approval.html" class="stat-card">
+                    <div class="stat-icon stat-orange">▤</div>
+                    <div>
+                        <p>Leave Approvals</p>
+                        <h2>02</h2>
+                        <small>Pending requests</small>
+                    </div>
+                    <span class="stat-arrow">→</span>
+                </a>
+
+                <a href="calendar.html" class="stat-card">
+                    <div class="stat-icon stat-red">⚑</div>
+                    <div>
+                        <p>Team Conflicts</p>
+                        <h2>02</h2>
+                        <small>Calendar conflicts</small>
+                    </div>
+                    <span class="stat-arrow">→</span>
+                </a>
+
+            </div>
+
+            <div class="dashboard-content-grid">
+
+                <section class="dashboard-card approval-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Approval Inbox</h2>
+                            <p>Requests that need your attention.</p>
+                        </div>
+                        <a href="leave_approval.html">View all →</a>
+                    </div>
+
+                    <div class="approval-item">
+                        <div class="approval-avatar blue-avatar">AS</div>
+                        <div class="approval-info">
+                            <h3>Aarav Shah</h3>
+                            <p>Casual Leave · 2 days</p>
+                            <small>30 Dec – 31 Dec 2026</small>
+                        </div>
+                        <span class="pending-label">Pending</span>
+                    </div>
+
+                    <div class="approval-item">
+                        <div class="approval-avatar purple-avatar">RV</div>
+                        <div class="approval-info">
+                            <h3>Rohan Verma</h3>
+                            <p>Earned Leave · 3 days</p>
+                            <small>5 Jan – 7 Jan 2027</small>
+                        </div>
+                        <span class="pending-label">Pending</span>
+                    </div>
+
+                    <div class="approval-footer">
+                        <a href="leave_approval.html">Go to Leave Approvals →</a>
+                    </div>
+                </section>
+
+                <section class="dashboard-card quick-access-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Quick Access</h2>
+                            <p>Navigate to your workspace.</p>
+                        </div>
+                    </div>
+
+                    <a href="team.html" class="quick-link">
+                        <div class="quick-link-icon blue-bg">♧</div>
+                        <div><h3>My Team</h3><p>View team members</p></div>
+                        <span>→</span>
+                    </a>
+
+                    <a href="calendar.html" class="quick-link">
+                        <div class="quick-link-icon green-bg">▦</div>
+                        <div><h3>Team Calendar</h3><p>View team schedules</p></div>
+                        <span>→</span>
+                    </a>
+
+                    <a href="workspace.html" class="quick-link">
+                        <div class="quick-link-icon purple-bg">▣</div>
+                        <div><h3>My Workspace</h3><p>Manage your tasks</p></div>
+                        <span>→</span>
+                    </a>
+
+                    <a href="notifications.html" class="quick-link">
+                        <div class="quick-link-icon orange-bg">♢</div>
+                        <div><h3>Notifications</h3><p>Check recent updates</p></div>
+                        <span>→</span>
+                    </a>
+                </section>
+
+                <section class="dashboard-card activity-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Recent Team Activity</h2>
+                            <p>Latest updates from your team.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-dot blue-dot"></div>
+                        <div>
+                            <h3>New leave request submitted</h3>
+                            <p>Aarav Shah submitted a Casual Leave request.</p>
+                            <small>Today · 10:30 AM</small>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-dot green-dot"></div>
+                        <div>
+                            <h3>Employee information updated</h3>
+                            <p>Neha Kapoor's profile was updated.</p>
+                            <small>Yesterday · 04:15 PM</small>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-dot purple-dot"></div>
+                        <div>
+                            <h3>Team meeting scheduled</h3>
+                            <p>Monthly team review is scheduled.</p>
+                            <small>Yesterday · 11:00 AM</small>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-card calendar-preview">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Upcoming Schedule</h2>
+                            <p>Important upcoming activities.</p>
+                        </div>
+                        <a href="calendar.html">Calendar →</a>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="schedule-date"><strong>30</strong><small>DEC</small></div>
+                        <div><h3>Aarav Shah</h3><p>Casual Leave</p></div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="schedule-date"><strong>31</strong><small>DEC</small></div>
+                        <div><h3>Monthly Team Review</h3><p>Team Meeting</p></div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div class="schedule-date"><strong>05</strong><small>JAN</small></div>
+                        <div><h3>Rohan Verma</h3><p>Earned Leave</p></div>
+                    </div>
+                </section>
+
+            </div>
+
+            <footer class="dashboard-footer">
+                © 2026 CoreHR. All rights reserved.
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<script>
+    let date = new Date();
+
+    document.getElementById("currentDate").innerText =
+        date.toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+</script>
+
 </body>
 </html>
-<!-- team.html
-
-leave-approvals.html
-
-expense-approvals.html
-
-calendar.html
-
-workspace.html -->

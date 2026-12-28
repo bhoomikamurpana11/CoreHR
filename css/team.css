@@ -1,0 +1,104 @@
+
+.team-filters {
+    display: flex;
+    gap: 15px;
+    margin: 22px 0;
+    flex-wrap: wrap;
+}
+
+.team-filters input {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.team-filters input:focus {
+    border-color: #5267df;
+}
+
+.team-filters select {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    min-width: 150px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.table-wrapper th {
+    background: #f5f6fa;
+    color: #555;
+    padding: 14px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.table-wrapper td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+    color: #444;
+}
+
+.table-wrapper tr:hover {
+    background: #fafbff;
+}
+
+.team-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.team-status.active {
+    background: #e5f8ed;
+    color: #16834b;
+}
+
+.team-status.on-leave {
+    background: #fff2df;
+    color: #c27b16;
+}
+
+.view-btn {
+    padding: 7px 13px;
+    border: none;
+    border-radius: 6px;
+    background: #eef0ff;
+    color: #5267df;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.view-btn:hover {
+    background: #5267df;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .team-filters {
+        flex-direction: column;
+    }
+
+    .team-filters input,
+    .team-filters select {
+        width: 100%;
+    }
+}

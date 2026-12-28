@@ -1,0 +1,105 @@
+
+.notification-filters {
+    display: flex;
+    gap: 12px;
+    margin: 22px 0;
+    flex-wrap: wrap;
+}
+
+.notification-filters select {
+    padding: 11px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    font-size: 13px;
+}
+
+.mark-all-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    background: #eef0ff;
+    color: #5267df;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.mark-all-btn:hover {
+    background: #5267df;
+    color: white;
+}
+
+.notification-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 15px;
+    border-bottom: 1px solid #eee;
+    border-left: 4px solid transparent;
+}
+
+.notification-item.unread {
+    background: #f6f7ff;
+    border-left-color: #5267df;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-content h4 {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.notification-content p {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 6px;
+}
+
+.notification-content small {
+    font-size: 11px;
+    color: #999;
+}
+
+.notification-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.notification-actions button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.read-btn {
+    background: #e5f8ed;
+    color: #16834b;
+}
+
+.delete-btn {
+    background: #ffe8e8;
+    color: #d13d3d;
+}
+
+@media (max-width: 768px) {
+    .notification-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .notification-filters {
+        flex-direction: column;
+    }
+
+    .notification-filters select {
+        width: 100%;
+    }
+}
