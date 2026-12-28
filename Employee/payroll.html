@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Payroll | CoreHR</title>
+    <link rel="stylesheet" href="../css/employee.css">
+    <script src="../js/employee.js" defer></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Core<span>HR</span></h2>
+            <p>Employee Portal</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">My Profile</a>
+            <a href="leaves.html">My Leaves</a>
+            <a href="expenses.html">My Expenses</a>
+            <a href="payroll.html" class="active">My Payroll & Payslips</a>
+
+            <p class="nav-heading">MORE</p>
+            <a href="onboarding.html">My Onboarding</a>
+           <a href="notifications.html">Notifications</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">AS</div>
+            <div>
+                <strong>Aarav Shah</strong>
+                <small>Employee</small>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3>My Payroll & Payslips</h3>
+                <p>View your salary and payment information</p>
+            </div>
+
+            <div class="topbar-user">
+                <span class="notification-icon">🔔</span>
+                <span class="topbar-avatar">AS</span>
+                <span>Aarav Shah</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <!-- WELCOME -->
+            <div class="payroll-welcome">
+                <div>
+                    <h1>My Salary Overview</h1>
+                    <p>Stay updated with your monthly salary and payslips.</p>
+                </div>
+
+                <span class="salary-month">December 2026</span>
+            </div>
+
+            <!-- SALARY CARDS -->
+            <div class="summary-cards payroll-summary">
+
+                <div class="summary-card">
+                    <div class="summary-icon">₹</div>
+                    <p>Monthly Gross Salary</p>
+                    <h2>₹65,000</h2>
+                    <small>Before deductions</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon">−</div>
+                    <p>Total Deductions</p>
+                    <h2>₹5,000</h2>
+                    <small>Monthly deductions</small>
+                </div>
+
+                <div class="summary-card net-salary-card">
+                    <div class="summary-icon">✓</div>
+                    <p>Net Salary</p>
+                    <h2>₹60,000</h2>
+                    <small>After deductions</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon">✓</div>
+                    <p>Payment Status</p>
+                    <h2 class="paid-text">Paid</h2>
+                    <small>December salary</small>
+                </div>
+
+            </div>
+
+            <!-- SALARY BREAKDOWN -->
+            <section class="content-card salary-breakdown">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Salary Breakdown</h3>
+                        <p>Monthly salary components</p>
+                    </div>
+                </div>
+
+                <div class="salary-details">
+
+                    <div class="salary-item">
+                        <span>Basic Salary</span>
+                        <strong>₹30,000</strong>
+                    </div>
+
+                    <div class="salary-item">
+                        <span>House Rent Allowance (HRA)</span>
+                        <strong>₹15,000</strong>
+                    </div>
+
+                    <div class="salary-item">
+                        <span>Special Allowance</span>
+                        <strong>₹12,000</strong>
+                    </div>
+
+                    <div class="salary-item">
+                        <span>Other Allowances</span>
+                        <strong>₹8,000</strong>
+                    </div>
+
+                    <div class="salary-item deduction-item">
+                        <span>Provident Fund (PF)</span>
+                        <strong>− ₹3,000</strong>
+                    </div>
+
+                    <div class="salary-item deduction-item">
+                        <span>Professional Tax & Other Deductions</span>
+                        <strong>− ₹2,000</strong>
+                    </div>
+
+                    <div class="salary-item salary-total">
+                        <span>Net Monthly Salary</span>
+                        <strong>₹60,000</strong>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- PAYSLIP HISTORY -->
+            <section class="content-card payslip-section">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>My Payslips</h3>
+                        <p>View your monthly salary records.</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Gross Salary</th>
+                                <th>Deductions</th>
+                                <th>Net Salary</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>December 2026</td>
+                                <td>₹65,000</td>
+                                <td>₹5,000</td>
+                                <td>₹60,000</td>
+                                <td><span class="status approved">Paid</span></td>
+                                <td>
+                                    <button class="download-button"
+                                        data-month="December 2026">↓ Download</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>November 2026</td>
+                                <td>₹65,000</td>
+                                <td>₹5,000</td>
+                                <td>₹60,000</td>
+                                <td><span class="status approved">Paid</span></td>
+                                <td>
+                                    <button class="download-button"
+                                        data-month="November 2026">↓ Download</button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>October 2026</td>
+                                <td>₹65,000</td>
+                                <td>₹5,000</td>
+                                <td>₹60,000</td>
+                                <td><span class="status approved">Paid</span></td>
+                                <td>
+                                    <button class="download-button"
+                                        data-month="October 2026">↓ Download</button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                © 2026 CoreHR. All rights reserved.
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Expenses | CoreHR</title>
+    <link rel="stylesheet" href="../css/employee.css">
+    <script src="../js/employee.js" defer></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Core<span>HR</span></h2>
+            <p>Employee Portal</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">My Profile</a>
+            <a href="leaves.html">My Leaves</a>
+            <a href="expenses.html" class="active">My Expenses</a>
+            <a href="payroll.html">My Payroll & Payslips</a>
+
+            <p class="nav-heading">MORE</p>
+            <a href="#">My Onboarding</a>
+            <a href="#">Notifications</a>
+            <a href="#">Settings</a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">AS</div>
+            <div>
+                <strong>Aarav Shah</strong>
+                <small>Employee</small>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3>My Expenses</h3>
+                <p>Manage and track your expense claims</p>
+            </div>
+            <div class="topbar-user">
+                <span class="notification-icon">🔔</span>
+                <span class="topbar-avatar">AS</span>
+                <span>Aarav Shah</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <!-- PAGE INTRO -->
+            <div class="expense-welcome">
+                <div>
+                    <h1>Expense Management</h1>
+                    <p>Submit your work-related expenses and track reimbursements.</p>
+                </div>
+                <button class="primary-button" id="showExpenseForm">
+                    + Submit Expense
+                </button>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-cards expense-summary">
+
+                <div class="summary-card">
+                    <div class="summary-icon">₹</div>
+                    <p>Total Submitted</p>
+                    <h2>₹18,500</h2>
+                    <small>All submitted claims</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon">✓</div>
+                    <p>Approved</p>
+                    <h2>₹10,000</h2>
+                    <small>Approved expenses</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon">◷</div>
+                    <p>Pending</p>
+                    <h2>₹5,500</h2>
+                    <small>Awaiting approval</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon">↗</div>
+                    <p>Reimbursed</p>
+                    <h2>₹3,000</h2>
+                    <small>Already paid</small>
+                </div>
+
+            </div>
+
+            <!-- SUBMIT EXPENSE FORM -->
+            <section class="content-card expense-form-card" id="expenseFormSection">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Submit a New Expense</h3>
+                        <p>Enter the details of your work-related expense.</p>
+                    </div>
+                </div>
+
+                <form id="expenseForm">
+
+                    <div class="expense-form-grid">
+
+                        <div class="form-field">
+                            <label for="expenseCategory">Expense Category</label>
+                            <select id="expenseCategory" required>
+                                <option value="">Select category</option>
+                                <option>Travel</option>
+                                <option>Food & Meals</option>
+                                <option>Accommodation</option>
+                                <option>Office Supplies</option>
+                                <option>Internet & Phone</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="expenseAmount">Amount (₹)</label>
+                            <input type="number" id="expenseAmount"
+                                   placeholder="Enter amount" min="1" step="0.01" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="expenseDate">Expense Date</label>
+                            <input type="date" id="expenseDate" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="expenseReceipt">Upload Receipt</label>
+                            <input type="file" id="expenseReceipt"
+                                   accept=".jpg,.jpeg,.png,.pdf">
+                            <small>Accepted formats: JPG, PNG, PDF</small>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="expenseDescription">Description</label>
+                            <textarea id="expenseDescription" rows="4"
+                                      placeholder="Explain the purpose of this expense..."
+                                      required></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="cancel-button">Clear</button>
+                        <button type="submit" class="primary-button">
+                            Submit Expense
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- EXPENSE HISTORY -->
+            <section class="content-card expense-history">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Expense History</h3>
+                        <p>View all your submitted expense claims.</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Expense ID</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="expenseHistoryBody">
+                            <tr>
+                                <td>EX-1001</td>
+                                <td>Travel</td>
+                                <td>12 Dec 2026</td>
+                                <td>₹2,000</td>
+                                <td>Client meeting travel</td>
+                                <td><span class="status approved">Approved</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>EX-1002</td>
+                                <td>Food & Meals</td>
+                                <td>15 Dec 2026</td>
+                                <td>₹1,500</td>
+                                <td>Team lunch</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>EX-1003</td>
+                                <td>Office Supplies</td>
+                                <td>18 Dec 2026</td>
+                                <td>₹3,000</td>
+                                <td>Office stationery</td>
+                                <td><span class="status reimbursed">Reimbursed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                © 2026 CoreHR. All rights reserved.
+            </footer>
+
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>

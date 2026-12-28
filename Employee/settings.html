@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | CoreHR</title>
+    <link rel="stylesheet" href="../css/employee.css">
+    <script src="../js/employee.js" defer></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Core<span>HR</span></h2>
+            <p>Employee Portal</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">My Profile</a>
+            <a href="leaves.html">My Leaves</a>
+            <a href="expenses.html">My Expenses</a>
+            <a href="payroll.html">My Payroll & Payslips</a>
+
+            <p class="nav-heading">MORE</p>
+            <a href="onboarding.html">My Onboarding</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="settings.html" class="active">Settings</a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">AS</div>
+            <div>
+                <strong>Aarav Shah</strong>
+                <small>Employee</small>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3>Settings</h3>
+                <p>Manage your account preferences</p>
+            </div>
+
+            <div class="topbar-user">
+                <span>🔔</span>
+                <span class="topbar-avatar">AS</span>
+                <span>Aarav Shah</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="settings-heading">
+                <h1>Settings</h1>
+                <p>Manage your personal information and account preferences.</p>
+            </div>
+
+            <!-- PROFILE SETTINGS -->
+            <section class="content-card settings-section">
+
+                <div class="settings-section-heading">
+                    <div class="settings-icon">♙</div>
+                    <div>
+                        <h3>Profile Settings</h3>
+                        <p>Manage your basic account information.</p>
+                    </div>
+                </div>
+
+                <div class="settings-form-grid">
+
+                    <div class="form-field">
+                        <label>Full Name</label>
+                        <input type="text" value="Aarav Shah" id="settingsName">
+                    </div>
+
+                    <div class="form-field">
+                        <label>Email Address</label>
+                        <input type="email" value="aarav@nexta.example" id="settingsEmail">
+                    </div>
+
+                    <div class="form-field">
+                        <label>Phone Number</label>
+                        <input type="tel" value="+91 98765 43210" id="settingsPhone">
+                    </div>
+
+                    <div class="form-field">
+                        <label>Department</label>
+                        <input type="text" value="Technology" disabled>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- NOTIFICATION PREFERENCES -->
+            <section class="content-card settings-section">
+
+                <div class="settings-section-heading">
+                    <div class="settings-icon">♧</div>
+                    <div>
+                        <h3>Notification Preferences</h3>
+                        <p>Choose which updates you want to receive.</p>
+                    </div>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Email Notifications</strong>
+                        <p>Receive important updates through email.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="emailNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Leave Updates</strong>
+                        <p>Get notified about leave requests and approvals.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="leaveNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Payroll Updates</strong>
+                        <p>Receive notifications about payslips and salary.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="payrollNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+            </section>
+
+            <!-- SECURITY SETTINGS -->
+            <section class="content-card settings-section">
+
+                <div class="settings-section-heading">
+                    <div class="settings-icon">♧</div>
+                    <div>
+                        <h3>Account Security</h3>
+                        <p>Manage your password and account security.</p>
+                    </div>
+                </div>
+
+                <div class="security-info">
+                    <div>
+                        <strong>Password</strong>
+                        <p>Last updated: Not available</p>
+                    </div>
+                    <button class="secondary-button" id="changePasswordBtn">
+                        Change Password
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- APPEARANCE -->
+            <section class="content-card settings-section">
+
+                <div class="settings-section-heading">
+                    <div class="settings-icon">☼</div>
+                    <div>
+                        <h3>Appearance</h3>
+                        <p>Choose your preferred display theme.</p>
+                    </div>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Dark Mode</strong>
+                        <p>Dark mode preference (demo setting).</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="darkMode">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+            </section>
+
+            <div class="settings-save-area">
+                <button class="primary-button" id="saveSettings">
+                    Save Changes
+                </button>
+            </div>
+
+            <footer class="page-footer">
+                © 2026 CoreHR. All rights reserved.
+            </footer>
+
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>

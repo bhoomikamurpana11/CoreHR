@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | CoreHR</title>
+    <link rel="stylesheet" href="../css/employee.css">
+    <script src="../js/employee.js" defer></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Core<span>HR</span></h2>
+            <p>Employee Portal</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">My Profile</a>
+            <a href="leaves.html">My Leaves</a>
+            <a href="expenses.html">My Expenses</a>
+            <a href="payroll.html">My Payroll & Payslips</a>
+            <a href="onboarding.html">My Onboarding</a>
+            <a href="notifications.html" class="active">Notifications</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">AS</div>
+            <div>
+                <strong>Aarav Shah</strong>
+                <small>Employee</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3>Notifications</h3>
+                <p>Stay updated with your workspace activities</p>
+            </div>
+
+            <div class="topbar-user">
+                <span>🔔</span>
+                <span class="topbar-avatar">AS</span>
+                <span>Aarav Shah</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="notification-heading">
+                <div>
+                    <h1>Notifications</h1>
+                    <p>View your latest updates and announcements.</p>
+                </div>
+
+                <button class="primary-button" id="markAllRead">
+                    Mark all as read
+                </button>
+            </div>
+
+            <div class="notification-stats">
+                <div class="notification-stat">
+                    <span>Total Notifications</span>
+                    <h2>5</h2>
+                </div>
+
+                <div class="notification-stat">
+                    <span>Unread Notifications</span>
+                    <h2 id="unreadCount">3</h2>
+                </div>
+            </div>
+
+            <div class="content-card notification-card">
+
+                <div class="notification-card-heading">
+                    <h3>Recent Activity</h3>
+                    <span>Latest updates</span>
+                </div>
+
+                <div class="notification-list" id="notificationList">
+
+                    <div class="notification-item unread">
+                        <div class="notification-symbol blue">✓</div>
+                        <div class="notification-info">
+                            <h4>Leave Request Approved</h4>
+                            <p>Your casual leave request has been approved by your manager.</p>
+                            <small>Today · 10:30 AM</small>
+                        </div>
+                        <span class="unread-dot"></span>
+                    </div>
+
+                    <div class="notification-item unread">
+                        <div class="notification-symbol green">₹</div>
+                        <div class="notification-info">
+                            <h4>Expense Submitted</h4>
+                            <p>Your travel expense claim of ₹2,000 has been submitted successfully.</p>
+                            <small>Yesterday · 02:15 PM</small>
+                        </div>
+                        <span class="unread-dot"></span>
+                    </div>
+
+                    <div class="notification-item unread">
+                        <div class="notification-symbol purple">▤</div>
+                        <div class="notification-info">
+                            <h4>New Payslip Available</h4>
+                            <p>Your monthly payslip is now available for viewing.</p>
+                            <small>22 December 2026</small>
+                        </div>
+                        <span class="unread-dot"></span>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-symbol orange">!</div>
+                        <div class="notification-info">
+                            <h4>Company Announcement</h4>
+                            <p>Please check the latest company announcements and updates.</p>
+                            <small>20 December 2026</small>
+                        </div>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-symbol blue">◷</div>
+                        <div class="notification-info">
+                            <h4>Attendance Reminder</h4>
+                            <p>Please remember to update your attendance regularly.</p>
+                            <small>18 December 2026</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="page-footer">
+                © 2026 CoreHR. All rights reserved.
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

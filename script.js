@@ -1,73 +1,49 @@
+const password = document.getElementById("password");
+const email = document.getElementById("email");
+const message = document.getElementById("message");
 
-const accounts = {
-    employee: {
-        name: "Aarav Shah",
-        email: "aarav@nexta.example",
-        password: "aarav123",
-        role: "Employee"
-    },
+// Show / Hide Password
 
-    manager: {
-        name: "Rahul Mehta",
-        email: "rahul@nexta.example",
-        password: "rahul123",
-        role: "Manager"
-    },
+document.getElementById("toggle").onclick = function() {
 
-    hr: {
-        name: "Priya Sharma",
-        email: "priya@nexta.example",
-        password: "priya123",
-        role: "HR"
-    }
+  password.type =
+    password.type === "password" ? "text" : "password";
+
 };
 
-// Fill demo account details
-document.querySelectorAll(".demo-card").forEach(card => {
-    card.addEventListener("click", () => {
-        const role = card.dataset.role;
-        const account = accounts[role];
+// Demo Account Selection
 
-        document.getElementById("email").value = account.email;
-        document.getElementById("password").value = account.password;
-    });
+document.querySelectorAll(".demo button").forEach(button => {
+
+  button.onclick = function() {
+
+    email.value = this.dataset.email;
+    password.value = "Demo@123";
+
+    message.textContent = "Demo details filled!";
+
+  };
+
 });
 
-// Show / Hide password
-const togglePassword = document.getElementById("togglePassword");
-const passwordInput = document.getElementById("password");
+// Forgot Password
 
-togglePassword.addEventListener("click", () => {
-    const isHidden = passwordInput.type === "password";
+document.getElementById("forgot").onclick = function(event) {
 
-    passwordInput.type = isHidden ? "text" : "password";
-    togglePassword.textContent = isHidden ? "◎" : "◉";
-    togglePassword.setAttribute(
-        "aria-label",
-        isHidden ? "Hide password" : "Show password"
-    );
-});
+  event.preventDefault();
 
-// Login validation
-document.getElementById("loginForm").addEventListener("submit", event => {
-    event.preventDefault();
+  message.textContent =
+    "Connect your password reset functionality here.";
 
-    const email = document.getElementById("email").value.trim();
-    const password = passwordInput.value;
+};
 
-    const account = Object.values(accounts).find(user =>
-        user.email === email && user.password === password
-    );
+// Login Form
 
-    if (account) {
-        alert(`Welcome ${account.name}!\nRole: ${account.role}`);
-    } else {
-        alert("Invalid email or password. Please try again.");
-    }
-});
+document.getElementById("loginForm").onsubmit = function(event) {
 
-// Forgot password demo
-document.getElementById("forgotPassword").addEventListener("click", event => {
-    event.preventDefault();
-    alert("Please contact your HR administrator to reset your password.");
-});
+  event.preventDefault();
+
+  message.textContent =
+    "Login UI ready! Connect your backend authentication API.";
+
+};
