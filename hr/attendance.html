@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVERA | Attendance</title>
+
+    <link rel="stylesheet" href="../css/hr.css">
+    <link rel="stylesheet" href="../css/hr-dashboard.css">
+    <link rel="stylesheet" href="../css/attendance.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">A</div>
+            <div class="company-info">
+                <h2>AVERA</h2>
+                <p>HR Management</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="employees.html">
+                <span>♙</span> Employees
+            </a>
+
+            <a href="leave_management.html">
+                <span>▤</span> Leave Management
+            </a>
+
+            <a href="attendance.html" class="active">
+                <span>◷</span> Attendance
+            </a>
+
+            <a href="departments.html">
+                <span>▥</span> Departments
+            </a>
+
+            <a href="notifications.html">
+                <span>♧</span> Notifications
+            </a>
+
+            <a href="settings.html">
+                <span>⚙</span> Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-mini">
+                <div class="profile-avatar">PS</div>
+                <div>
+                    <h4>Priya Sharma</h4>
+                    <p>HR Administrator</p>
+                </div>
+            </div>
+
+            <a href="../index.html" class="logout-link">↪ Logout</a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Attendance Management</h2>
+                <p>Monitor employee attendance records</p>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-avatar">PS</div>
+                <span>Priya Sharma</span>
+            </div>
+        </header>
+
+
+        <section class="dashboard-page">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">HR PORTAL</span>
+                    <h1>Attendance Overview</h1>
+                    <p>Track daily employee attendance and work status.</p>
+                </div>
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="attendance-stats">
+
+                <div class="stat-card">
+                    <div class="card-heading">Total Employees</div>
+                    <h2 id="totalAttendanceEmployees">0</h2>
+                    <p>Registered employees</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-heading">Present</div>
+                    <h2 id="presentCount">0</h2>
+                    <p>Employees present</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-heading">Absent</div>
+                    <h2 id="absentCount">0</h2>
+                    <p>Employees absent</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-heading">On Leave</div>
+                    <h2 id="onLeaveCount">0</h2>
+                    <p>Approved leave</p>
+                </div>
+
+            </div>
+
+
+            <!-- ATTENDANCE PANEL -->
+
+            <div class="attendance-panel">
+
+                <div class="attendance-header">
+                    <div>
+                        <h2>Daily Attendance</h2>
+                        <p>View and update employee attendance</p>
+                    </div>
+
+                    <div class="attendance-date">
+                        <label for="attendanceDate">Select Date</label>
+                        <input type="date" id="attendanceDate">
+                    </div>
+                </div>
+
+
+                <!-- FILTER -->
+
+                <div class="attendance-filters">
+
+                    <input
+                        type="text"
+                        id="attendanceSearch"
+                        placeholder="Search employee name or ID..."
+                    >
+
+                    <select id="attendanceFilter">
+                        <option value="All">All Status</option>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                        <option value="On Leave">On Leave</option>
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Employee Name</th>
+                                <th>Department</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="attendanceTable"></tbody>
+
+                    </table>
+
+                    <p id="noAttendance" class="empty-message">
+                        No attendance records found.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/attendance-data.js"></script>
+<script src="../js/attendance.js"></script>
+
+</body>
+</html>

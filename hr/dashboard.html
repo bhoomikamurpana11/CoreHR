@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard | CoreHR</title>
+
+    <link rel="stylesheet" href="../css/hr.css">
+    <link rel="stylesheet" href="../css/hr-dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">C</div>
+            <div class="company-info">
+                <h2>CoreHR</h2>
+                <p>HR Portal</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="employees.html">Employees</a>
+            <a href="leave_management.html">Leave Management</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="departments.html">Departments</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="settings.html">Settings</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-mini">
+                <div class="profile-avatar">H</div>
+                <div>
+                    <strong>Priya Sharma</strong>
+                    <p>HR Administrator</p>
+                </div>
+            </div>
+
+            <a href="../index.html" class="logout-link">Sign Out</a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+
+            <div>
+                <h2>HR Dashboard</h2>
+                <p>Human Resources Management</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-profile">H</div>
+            </div>
+
+        </header>
+
+        <section class="dashboard-page">
+
+            <!-- WELCOME -->
+            <div class="welcome-banner">
+
+                <div>
+                    <span class="welcome-tag">HR ADMINISTRATION</span>
+
+                    <h1>Welcome back, Priya!</h1>
+
+                    <p>
+                        Here's an overview of your organisation's
+                        workforce and HR activities.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="dashboard-stats">
+
+                <div class="dashboard-card stat-card">
+                    <div class="card-heading">
+                        <h3>Total Employees</h3>
+                        <span>👥</span>
+                    </div>
+                    <h1 id="totalEmployees">120</h1>
+                    <p>Registered employees</p>
+                </div>
+
+                <div class="dashboard-card stat-card">
+                    <div class="card-heading">
+                        <h3>Present Today</h3>
+                        <span>✓</span>
+                    </div>
+                    <h1 id="presentEmployees">105</h1>
+                    <p>Employees present</p>
+                </div>
+
+                <div class="dashboard-card stat-card">
+                    <div class="card-heading">
+                        <h3>Pending Leaves</h3>
+                        <span>📅</span>
+                    </div>
+                    <h1 id="pendingLeaves">8</h1>
+                    <p>Requests awaiting review</p>
+                </div>
+
+                <div class="dashboard-card stat-card">
+                    <div class="card-heading">
+                        <h3>Departments</h3>
+                        <span>🏢</span>
+                    </div>
+                    <h1 id="totalDepartments">6</h1>
+                    <p>Active departments</p>
+                </div>
+
+            </div>
+
+            <!-- MAIN DASHBOARD GRID -->
+            <div class="hr-dashboard-grid">
+
+                <!-- RECENT EMPLOYEES -->
+                <div class="dashboard-card hr-panel">
+
+                    <div class="card-heading">
+                        <div>
+                            <h2>Recent Employees</h2>
+                            <p>Recently added team members</p>
+                        </div>
+
+                        <a href="employees.html">View All</a>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Department</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentEmployees">
+
+                                <tr>
+                                    <td>Aarav Shah</td>
+                                    <td>Engineering</td>
+                                    <td><span class="status-active">Active</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Neha Kapoor</td>
+                                    <td>Human Resources</td>
+                                    <td><span class="status-active">Active</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Rohan Verma</td>
+                                    <td>Marketing</td>
+                                    <td><span class="status-active">Active</span></td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- LEAVE OVERVIEW -->
+                <div class="dashboard-card hr-panel">
+
+                    <div class="card-heading">
+                        <div>
+                            <h2>Leave Overview</h2>
+                            <p>Current leave requests</p>
+                        </div>
+
+                        <a href="leave_management.html">View All</a>
+                    </div>
+
+                    <div class="leave-overview">
+
+                        <div class="leave-item">
+                            <div>
+                                <strong>Pending Requests</strong>
+                                <p>Awaiting approval</p>
+                            </div>
+                            <span class="leave-number" id="pendingLeaveCount">8</span>
+                        </div>
+
+                        <div class="leave-item">
+                            <div>
+                                <strong>Approved Requests</strong>
+                                <p>Successfully approved</p>
+                            </div>
+                            <span class="leave-number approved">24</span>
+                        </div>
+
+                        <div class="leave-item">
+                            <div>
+                                <strong>Rejected Requests</strong>
+                                <p>Not approved</p>
+                            </div>
+                            <span class="leave-number rejected">3</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="dashboard-card quick-actions">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Frequently used HR operations</p>
+                    </div>
+                </div>
+
+                <div class="quick-action-grid">
+
+                    <a href="employees.html" class="quick-action">
+                        <span>👤</span>
+                        <strong>Manage Employees</strong>
+                        <p>View and update employee records</p>
+                    </a>
+
+                    <a href="leave_management.html" class="quick-action">
+                        <span>📋</span>
+                        <strong>Manage Leaves</strong>
+                        <p>Review employee leave requests</p>
+                    </a>
+
+                    <a href="attendance.html" class="quick-action">
+                        <span>🕒</span>
+                        <strong>Attendance</strong>
+                        <p>Monitor workforce attendance</p>
+                    </a>
+
+                    <a href="departments.html" class="quick-action">
+                        <span>🏢</span>
+                        <strong>Departments</strong>
+                        <p>Manage organisational departments</p>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/hr.js"></script>
+
+</body>
+</html>

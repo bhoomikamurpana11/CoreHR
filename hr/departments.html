@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVERA | Departments</title>
+
+    <link rel="stylesheet" href="../css/hr.css">
+    <link rel="stylesheet" href="../css/hr-dashboard.css">
+    <link rel="stylesheet" href="../css/departments.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">A</div>
+            <div class="company-info">
+                <h2>AVERA</h2>
+                <p>HR Management</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="employees.html">
+                <span>♙</span> Employees
+            </a>
+
+            <a href="leave_management.html">
+                <span>▤</span> Leave Management
+            </a>
+
+            <a href="attendance.html">
+                <span>◷</span> Attendance
+            </a>
+
+            <a href="departments.html" class="active">
+                <span>▥</span> Departments
+            </a>
+
+            <a href="notifications.html">
+                <span>♧</span> Notifications
+            </a>
+
+            <a href="settings.html">
+                <span>⚙</span> Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="profile-avatar">PS</div>
+                <div>
+                    <h4>Priya Sharma</h4>
+                    <p>HR Administrator</p>
+                </div>
+            </div>
+
+            <a href="../index.html" class="logout-link">↪ Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Departments</h2>
+                <p>Manage company departments and teams</p>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-avatar">PS</div>
+                <span>Priya Sharma</span>
+            </div>
+        </header>
+
+
+        <section class="dashboard-page">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">HR PORTAL</span>
+                    <h1>Department Management</h1>
+                    <p>View and manage organizational departments.</p>
+                </div>
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="department-stats">
+
+                <div class="stat-card">
+                    <div class="card-heading">Total Departments</div>
+                    <h2 id="totalDepartments">0</h2>
+                    <p>Company departments</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-heading">Total Employees</div>
+                    <h2 id="departmentEmployees">0</h2>
+                    <p>Across all departments</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-heading">Largest Department</div>
+                    <h2 id="largestDepartment">--</h2>
+                    <p>By employee count</p>
+                </div>
+
+            </div>
+
+
+            <!-- DEPARTMENT SECTION -->
+
+            <div class="department-panel">
+
+                <div class="department-header">
+                    <div>
+                        <h2>All Departments</h2>
+                        <p>Department-wise employee information</p>
+                    </div>
+
+                    <button id="addDepartmentBtn" class="add-department-btn">
+                        + Add Department
+                    </button>
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="department-search">
+                    <input
+                        type="text"
+                        id="departmentSearch"
+                        placeholder="Search department..."
+                    >
+                </div>
+
+
+                <!-- DEPARTMENT CARDS -->
+
+                <div class="department-grid" id="departmentGrid"></div>
+
+                <p id="noDepartments" class="empty-message">
+                    No departments found.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD DEPARTMENT MODAL -->
+
+<div class="department-modal" id="departmentModal">
+
+    <div class="department-modal-content">
+
+        <div class="department-modal-header">
+            <h2>Add Department</h2>
+            <button id="closeDepartmentModal">&times;</button>
+        </div>
+
+        <form id="departmentForm">
+
+            <div class="department-form-group">
+                <label for="newDepartmentName">Department Name</label>
+                <input
+                    type="text"
+                    id="newDepartmentName"
+                    placeholder="Enter department name"
+                    required
+                >
+            </div>
+
+            <div class="department-form-group">
+                <label for="departmentHead">Department Head</label>
+                <input
+                    type="text"
+                    id="departmentHead"
+                    placeholder="Enter department head"
+                    required
+                >
+            </div>
+
+            <div class="department-form-buttons">
+                <button type="reset">Clear</button>
+                <button type="submit">Add Department</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="../js/departments-data.js"></script>
+<script src="../js/departments.js"></script>
+
+</body>
+</html>

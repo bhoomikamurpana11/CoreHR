@@ -1,0 +1,161 @@
+
+/* LEAVE MANAGEMENT PAGE */
+
+.leave-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.leave-stats .stat-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.leave-stats .stat-card h2 {
+    font-size: 28px;
+    margin: 12px 0 6px;
+    color: #2563eb;
+}
+
+.leave-stats .stat-card p {
+    color: #777;
+    font-size: 13px;
+}
+
+.leave-management-panel {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.leave-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.leave-header h2 {
+    font-size: 20px;
+    color: #222;
+}
+
+.leave-header p {
+    font-size: 13px;
+    color: #777;
+    margin-top: 6px;
+}
+
+.leave-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.leave-filters input,
+.leave-filters select {
+    padding: 11px 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+    outline: none;
+}
+
+.leave-filters input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.leave-filters input:focus,
+.leave-filters select:focus {
+    border-color: #2563eb;
+}
+
+.leave-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.leave-status.pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.leave-status.approved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.leave-status.rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.leave-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.leave-actions button {
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.approve-btn {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.reject-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.leave-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    display: none;
+}
+
+@media (max-width: 1000px) {
+    .leave-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .leave-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .leave-management-panel {
+        padding: 15px;
+    }
+
+    .leave-filters {
+        flex-direction: column;
+    }
+
+    .leave-filters input,
+    .leave-filters select {
+        width: 100%;
+    }
+}

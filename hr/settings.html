@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoreHR | HR Settings</title>
+
+    <link rel="stylesheet" href="../css/hr.css">
+<link rel="stylesheet" href="../css/hr-dashboard.css">
+<link rel="stylesheet" href="../css/hr-settings.css">
+
+<style>
+
+/* HR SETTINGS PAGE FIX */
+
+.dashboard-page .settings-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 22px !important;
+    margin-top: 25px !important;
+}
+
+.dashboard-page .settings-card {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    padding: 28px !important;
+    border-radius: 12px !important;
+    border: 1px solid #e8eaf0 !important;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05) !important;
+}
+
+.dashboard-page .settings-card h2 {
+    font-size: 20px !important;
+    color: #252b42 !important;
+    margin-bottom: 8px !important;
+}
+
+.dashboard-page .settings-card > p {
+    font-size: 13px !important;
+    color: #85899b !important;
+    margin-bottom: 22px !important;
+}
+
+.dashboard-page .settings-form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    margin-bottom: 18px !important;
+    max-width: 600px !important;
+}
+
+.dashboard-page .settings-form-group label {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #454a60 !important;
+}
+
+.dashboard-page .settings-form-group input {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px 14px !important;
+    border: 1px solid #dfe1e9 !important;
+    border-radius: 7px !important;
+    font-size: 13px !important;
+    background: #ffffff !important;
+    color: #454a60 !important;
+}
+
+.dashboard-page .settings-form-group input:focus {
+    outline: none !important;
+    border-color: #5b5ce2 !important;
+}
+
+.dashboard-page .settings-form-group input:disabled {
+    background: #f2f3f7 !important;
+}
+
+.dashboard-page .save-settings-btn {
+    background: #5b5ce2 !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 22px !important;
+    border-radius: 7px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+.dashboard-page .save-settings-btn:hover {
+    background: #4546c7 !important;
+}
+
+.dashboard-page .settings-option {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 20px !important;
+    padding: 18px 0 !important;
+    border-bottom: 1px solid #eeeeF3 !important;
+}
+
+.dashboard-page .settings-option h4 {
+    font-size: 14px !important;
+    color: #34394f !important;
+    margin-bottom: 6px !important;
+}
+
+.dashboard-page .settings-option p {
+    font-size: 12px !important;
+    color: #85899b !important;
+}
+
+.dashboard-page .settings-option input {
+    width: 18px !important;
+    height: 18px !important;
+    accent-color: #5b5ce2 !important;
+}
+
+@media(max-width: 768px) {
+    .dashboard-page .settings-card {
+        padding: 18px !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">C</div>
+            <div class="company-info">
+                <h2>CoreHR</h2>
+                <p>HR Portal</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html">Dashboard</a>
+            <a href="employees.html">Employees</a>
+            <a href="leave_management.html">Leave Management</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="departments.html">Departments</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="settings.html" class="active">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="profile-avatar">PS</div>
+                <div>
+                    <h4>Priya Sharma</h4>
+                    <p>HR Administrator</p>
+                </div>
+            </div>
+
+            <a href="../index.html" class="logout-link">Logout</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+            <h2>Settings</h2>
+
+            <div class="topbar-profile">
+                <span>Priya Sharma</span>
+                <div class="profile-avatar">PS</div>
+            </div>
+        </header>
+
+        <section class="dashboard-page">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">ACCOUNT PREFERENCES</span>
+                    <h1>Settings</h1>
+                    <p>Manage your HR portal profile and preferences.</p>
+                </div>
+            </div>
+
+            <div class="settings-container">
+
+                <div class="settings-card">
+                    <h2>Profile Information</h2>
+                    <p>Update your personal account details.</p>
+
+                    <form id="profileForm">
+
+                        <div class="settings-form-group">
+                            <label for="profileName">Full Name</label>
+                            <input type="text" id="profileName"
+                                   value="Priya Sharma" required>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="profileEmail">Email Address</label>
+                            <input type="email" id="profileEmail"
+                                   value="priya@corehr.demo" required>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label for="profileRole">Role</label>
+                            <input type="text" id="profileRole"
+                                   value="HR Administrator" disabled>
+                        </div>
+
+                        <button type="submit" class="save-settings-btn">
+                            Save Changes
+                        </button>
+
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h2>Notification Preferences</h2>
+                    <p>Choose which updates you want to receive.</p>
+
+                    <div class="settings-option">
+                        <div>
+                            <h4>Leave Requests</h4>
+                            <p>Receive updates about employee leave requests.</p>
+                        </div>
+                        <input type="checkbox" id="leaveNotifications" checked>
+                    </div>
+
+                    <div class="settings-option">
+                        <div>
+                            <h4>Attendance Updates</h4>
+                            <p>Receive daily attendance notifications.</p>
+                        </div>
+                        <input type="checkbox" id="attendanceNotifications" checked>
+                    </div>
+
+                    <div class="settings-option">
+                        <div>
+                            <h4>Employee Updates</h4>
+                            <p>Receive updates about employee records.</p>
+                        </div>
+                        <input type="checkbox" id="employeeNotifications" checked>
+                    </div>
+
+                    <button type="button" id="savePreferencesBtn"
+                            class="save-settings-btn">
+                        Save Preferences
+                    </button>
+                </div>
+
+                <div class="settings-card">
+                    <h2>Security</h2>
+                    <p>Manage your account security preferences.</p>
+
+                    <div class="settings-form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword"
+                               placeholder="Enter new password">
+                    </div>
+
+                    <div class="settings-form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword"
+                               placeholder="Confirm new password">
+                    </div>
+
+                    <button type="button" id="changePasswordBtn"
+                            class="save-settings-btn">
+                        Update Password
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/hr-settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees | CoreHR</title>
+
+    <link rel="stylesheet" href="../css/hr.css">
+    <link rel="stylesheet" href="../css/hr-dashboard.css">
+    <link rel="stylesheet" href="../css/employees.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">C</div>
+            <div class="company-info">
+                <h2>CoreHR</h2>
+                <p>HR Portal</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="employees.html" class="active">Employees</a>
+            <a href="leave_management.html">Leave Management</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="departments.html">Departments</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="profile-avatar">H</div>
+                <div>
+                    <strong>Priya Sharma</strong>
+                    <p>HR Administrator</p>
+                </div>
+            </div>
+            <a href="../index.html" class="logout-link">Sign Out</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Employee Management</h2>
+                <p>Manage your organisation's workforce</p>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-profile">H</div>
+            </div>
+        </header>
+
+        <section class="dashboard-page">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">WORKFORCE MANAGEMENT</span>
+                    <h1>Employee Directory</h1>
+                    <p>View, search and manage employee information.</p>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+
+            <div class="dashboard-stats">
+
+                <div class="dashboard-card stat-card">
+                    <div class="card-heading">
+                        <h3>Total Employees</h3>
+                        <span>👥</span>
+                    </div>
+                    <h1 id="totalEmployees">0</h1>
+                    <p>Registered employees</p>
+                </div>
+
+                <div class="dashboard-card stat-card">
+                    <div class="card-heading">
+                        <h3>Active Employees</h3>
+                        <span>✓</span>
+                    </div>
+                    <h1 id="activeEmployees">0</h1>
+                    <p>Currently active</p>
+                </div>
+
+                <div class="dashboard-card stat-card">
+                    <div class="card-heading">
+                        <h3>On Leave</h3>
+                        <span>📅</span>
+                    </div>
+                    <h1 id="employeesOnLeave">0</h1>
+                    <p>Currently on leave</p>
+                </div>
+
+                <div class="dashboard-card stat-card">
+                    <div class="card-heading">
+                        <h3>Departments</h3>
+                        <span>🏢</span>
+                    </div>
+                    <h1 id="totalDepartments">0</h1>
+                    <p>Active departments</p>
+                </div>
+
+            </div>
+
+            <!-- EMPLOYEE DIRECTORY -->
+
+            <div class="dashboard-card employee-card">
+
+                <div class="employee-header">
+                    <div>
+                        <h2>All Employees</h2>
+                        <p>Employee records and information</p>
+                    </div>
+
+                    <button id="addEmployeeBtn" class="add-employee-btn">
+                        + Add Employee
+                    </button>
+                </div>
+
+                <div class="employee-filters">
+
+                    <input
+                        type="text"
+                        id="employeeSearch"
+                        placeholder="Search by name or employee ID..."
+                    >
+
+                    <select id="departmentFilter">
+                        <option value="All">All Departments</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Human Resources">Human Resources</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Operations">Operations</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="All">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="On Leave">On Leave</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Designation</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeeTable"></tbody>
+                    </table>
+
+                    <p id="noEmployees" class="empty-message">
+                        No employees found.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- ADD EMPLOYEE MODAL -->
+
+            <div id="employeeModal" class="employee-modal">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h2>Add New Employee</h2>
+                        <button type="button" id="closeModal">×</button>
+                    </div>
+
+                    <form id="employeeForm">
+
+                        <label for="newEmployeeId">Employee ID</label>
+                        <input type="text" id="newEmployeeId" required>
+
+                        <label for="newEmployeeName">Full Name</label>
+                        <input type="text" id="newEmployeeName" required>
+
+                        <label for="newEmployeeDepartment">Department</label>
+                        <select id="newEmployeeDepartment" required>
+                            <option value="">Select Department</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Human Resources">Human Resources</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Operations">Operations</option>
+                        </select>
+
+                        <label for="newEmployeeDesignation">Designation</label>
+                        <input type="text" id="newEmployeeDesignation" required>
+
+                        <label for="newEmployeeEmail">Email</label>
+                        <input type="email" id="newEmployeeEmail" required>
+
+                        <button type="submit" class="add-employee-btn">
+                            Add Employee
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/employees-data.js"></script>
+<script src="../js/employees.js"></script>
+
+</body>
+</html>

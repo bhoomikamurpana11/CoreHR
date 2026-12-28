@@ -1,49 +1,96 @@
-const password = document.getElementById("password");
-const email = document.getElementById("email");
-const message = document.getElementById("message");
 
-// Show / Hide Password
+let loginForm = document.getElementById("loginForm");
 
-document.getElementById("toggle").onclick = function() {
+let email = document.getElementById("email");
+let password = document.getElementById("password");
 
-  password.type =
-    password.type === "password" ? "text" : "password";
+let message = document.getElementById("message");
 
-};
+let toggle = document.getElementById("toggle");
+let forgot = document.getElementById("forgot");
 
-// Demo Account Selection
+let demoButtons = document.querySelectorAll(".demo button");
 
-document.querySelectorAll(".demo button").forEach(button => {
 
-  button.onclick = function() {
+// PASSWORD VISIBILITY
 
-    email.value = this.dataset.email;
-    password.value = "Demo@123";
+toggle.addEventListener("click", function() {
 
-    message.textContent = "Demo details filled!";
-
-  };
+    if (password.type === "password") {
+        password.type = "text";
+    } else {
+        password.type = "password";
+    }
 
 });
 
-// Forgot Password
 
-document.getElementById("forgot").onclick = function(event) {
+// DEMO ACCOUNT BUTTONS
 
-  event.preventDefault();
+demoButtons.forEach(function(button) {
 
-  message.textContent =
-    "Connect your password reset functionality here.";
+    button.addEventListener("click", function() {
 
-};
+        email.value = button.getAttribute("data-email");
+        password.value = "Demo@123";
 
-// Login Form
+        message.textContent = "";
+    });
 
-document.getElementById("loginForm").onsubmit = function(event) {
+});
 
-  event.preventDefault();
 
-  message.textContent =
-    "Login UI ready! Connect your backend authentication API.";
+// FORGOT PASSWORD
 
-};
+forgot.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    message.textContent = "Please contact your administrator to reset your password.";
+});
+
+
+// LOGIN VALIDATION AND REDIRECTION
+
+loginForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let enteredEmail = email.value.trim().toLowerCase();
+    let enteredPassword = password.value;
+
+    if (
+        enteredEmail === "aarav@corehr.demo" &&
+        enteredPassword === "Demo@123"
+    ) {
+
+        window.location.href = "Employee/dashboard.html";
+
+    }
+
+    else if (
+        enteredEmail === "rahul@corehr.demo" &&
+        enteredPassword === "Demo@123"
+    ) {
+
+        window.location.href = "manager/dashboard.html";
+
+    }
+
+    else if (
+        enteredEmail === "priya@corehr.demo" &&
+        enteredPassword === "Demo@123"
+    ) {
+
+        window.location.href = "HR/dashboard.html";
+
+    }
+
+    else {
+
+        message.textContent = "Invalid email or password!";
+        message.style.color = "red";
+
+    }
+
+});

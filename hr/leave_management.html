@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVERA | Leave Management</title>
+
+    <link rel="stylesheet" href="../css/hr.css">
+    <link rel="stylesheet" href="../css/hr-dashboard.css">
+    <link rel="stylesheet" href="../css/leave-management.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">A</div>
+            <div class="company-info">
+                <h2>AVERA</h2>
+                <p>HR Management</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="employees.html">
+                <span>♙</span> Employees
+            </a>
+
+            <a href="leave_management.html" class="active">
+                <span>▤</span> Leave Management
+            </a>
+
+            <a href="attendance.html">
+                <span>◷</span> Attendance
+            </a>
+
+            <a href="departments.html">
+                <span>▥</span> Departments
+            </a>
+
+            <a href="notifications.html">
+                <span>♧</span> Notifications
+            </a>
+
+            <a href="settings.html">
+                <span>⚙</span> Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="profile-avatar">PS</div>
+                <div>
+                    <h4>Priya Sharma</h4>
+                    <p>HR Administrator</p>
+                </div>
+            </div>
+
+            <a href="../index.html" class="logout-link">↪ Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Leave Management</h2>
+                <p>Manage and review employee leave requests</p>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-avatar">PS</div>
+                <span>Priya Sharma</span>
+            </div>
+        </header>
+
+
+        <section class="dashboard-page">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-tag">HR PORTAL</span>
+                    <h1>Leave Management</h1>
+                    <p>Review employee leave applications and manage approvals.</p>
+                </div>
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="leave-stats">
+
+                <div class="stat-card">
+                    <div class="card-heading">Total Requests</div>
+                    <h2 id="totalRequests">0</h2>
+                    <p>All leave applications</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-heading">Pending Requests</div>
+                    <h2 id="pendingRequests">0</h2>
+                    <p>Awaiting review</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-heading">Approved</div>
+                    <h2 id="approvedRequests">0</h2>
+                    <p>Approved applications</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-heading">Rejected</div>
+                    <h2 id="rejectedRequests">0</h2>
+                    <p>Rejected applications</p>
+                </div>
+
+            </div>
+
+
+            <!-- LEAVE REQUESTS -->
+
+            <div class="leave-management-panel">
+
+                <div class="leave-header">
+                    <div>
+                        <h2>Employee Leave Requests</h2>
+                        <p>View and manage submitted applications</p>
+                    </div>
+                </div>
+
+
+                <!-- FILTERS -->
+
+                <div class="leave-filters">
+
+                    <input
+                        type="text"
+                        id="leaveSearch"
+                        placeholder="Search employee name or ID..."
+                    >
+
+                    <select id="leaveStatusFilter">
+                        <option value="All">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                    <select id="leaveTypeFilter">
+                        <option value="All">All Leave Types</option>
+                        <option value="Casual Leave">Casual Leave</option>
+                        <option value="Sick Leave">Sick Leave</option>
+                        <option value="Earned Leave">Earned Leave</option>
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Employee</th>
+                                <th>Leave Type</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Days</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="leaveTable"></tbody>
+
+                    </table>
+
+                    <p id="noLeaveRequests" class="empty-message">
+                        No leave requests found.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/leave-management-data.js"></script>
+<script src="../js/leave-management.js"></script>
+
+</body>
+</html>

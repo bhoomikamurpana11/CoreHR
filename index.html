@@ -1,170 +1,174 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CoreHR | Sign In</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoreHR | Sign In</title>
 
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <div class="container">
 
-  <!-- LEFT SECTION -->
-  <section class="left">
+    <!-- LEFT SECTION -->
+    <section class="left">
 
-    <div class="logo">
-      <div class="logo-box">C</div>
-      CoreHR
-    </div>
+        <div class="logo">
+            <div class="logo-box">C</div>
+            CoreHR
+        </div>
 
-    <div class="trust">
-      🟢 Secure · Smart · Scalable
-    </div>
+        <div class="trust">
+            🟢 Secure · Smart · Scalable
+        </div>
 
-    <div class="hero">
-      <h1>
-        People operations,<br>
-        made <span>smarter.</span>
-      </h1>
+        <div class="hero">
+            <h1>
+                People operations,<br>
+                made <span>smarter.</span>
+            </h1>
 
-      <p>
-        One secure workspace for employees, teams, and HR.
-        Manage every stage of the employee lifecycle,
-        from first day to final settlement.
-      </p>
-    </div>
+            <p>
+                One secure workspace for employees, teams, and HR.
+                Manage every stage of the employee lifecycle,
+                from first day to final settlement.
+            </p>
+        </div>
 
-    <div class="features">
+        <div class="features">
 
-      <div class="feature">
-        <div class="icon">♟</div>
-        <h4>Empower</h4>
-        <p>Your People</p>
-      </div>
+            <div class="feature">
+                <div class="icon">♟</div>
+                <h4>Empower</h4>
+                <p>Your People</p>
+            </div>
 
-      <div class="feature">
-        <div class="icon">▦</div>
-        <h4>Streamline</h4>
-        <p>Workflows</p>
-      </div>
+            <div class="feature">
+                <div class="icon">▦</div>
+                <h4>Streamline</h4>
+                <p>Workflows</p>
+            </div>
 
-      <div class="feature">
-        <div class="icon">✓</div>
-        <h4>Build a</h4>
-        <p>Better Workplace</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- RIGHT SECTION -->
-  <section class="right">
-
-    <div class="login-card">
-
-      <div class="small-logo">C</div>
-
-      <h2>Welcome back 👋</h2>
-
-      <p class="subtitle">
-        Sign in to your company workspace
-      </p>
-
-      <form id="loginForm">
-
-        <label for="email">✉ Company email</label>
-
-        <input
-          type="email"
-          id="email"
-          placeholder="name@nexta.example"
-          required
-        >
-
-        <label for="password">♙ Password</label>
-
-        <div class="password-wrap">
-
-          <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            required
-          >
-
-          <button
-            type="button"
-            class="toggle"
-            id="toggle"
-          >◉</button>
+            <div class="feature">
+                <div class="icon">✓</div>
+                <h4>Build a</h4>
+                <p>Better Workplace</p>
+            </div>
 
         </div>
 
-        <div class="options">
+    </section>
 
-          <label class="remember">
-            <input type="checkbox" id="remember">
-            Remember me
-          </label>
 
-          <a href="#" id="forgot">
-            Forgot password?
-          </a>
+    <!-- RIGHT SECTION -->
+    <section class="right">
+
+        <div class="login-card">
+
+            <div class="small-logo">C</div>
+
+            <h2>Welcome back 👋</h2>
+
+            <p class="subtitle">
+                Sign in to your company workspace
+            </p>
+
+            <form id="loginForm">
+
+                <label for="email">✉ Company email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="name@nexta.example"
+                    required
+                >
+
+                <label for="password">♙ Password</label>
+
+                <div class="password-wrap">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle"
+                        id="toggle"
+                    >◉</button>
+
+                </div>
+
+                <div class="options">
+
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+
+                    <a href="#" id="forgot">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="signin">
+                    ⟶ &nbsp; Sign in
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+
+            <!-- DEMO ACCOUNTS -->
+            <div class="divider">Demo accounts</div>
+
+            <div class="demo">
+
+                <button
+                    type="button"
+                    data-email="aarav@corehr.demo"
+                >
+                    <span>♟</span>
+                    <b>Aarav Shah</b>
+                    <small>Employee</small>
+                </button>
+
+                <button
+                    type="button"
+                    data-email="rahul@corehr.demo"
+                >
+                    <span>♟</span>
+                    <b>Rahul Mehta</b>
+                    <small>Manager</small>
+                </button>
+
+                <button
+                    type="button"
+                    data-email="priya@corehr.demo"
+                >
+                    <span>✦</span>
+                    <b>Priya Sharma</b>
+                    <small>HR</small>
+                </button>
+
+            </div>
+
+            <div class="footer">
+                © 2026 CoreHR · Secure people operations
+            </div>
 
         </div>
 
-        <button type="submit" class="signin">
-          ⟶ &nbsp; Sign in
-        </button>
-
-        <p id="message"></p>
-
-      </form>
-
-      <div class="divider">Demo accounts</div>
-
-      <div class="demo">
-
-        <button type="button"
-          data-email="aarav@corehr.demo">
-
-          <span>♟</span>
-          <b>Aarav Shah</b>
-          <small>Employee</small>
-
-        </button>
-
-        <button type="button"
-          data-email="rahul@corehr.demo">
-
-          <span>♟</span>
-          <b>Rahul Mehta</b>
-          <small>Manager</small>
-
-        </button>
-
-        <button type="button"
-          data-email="priya@corehr.demo">
-
-          <span>✦</span>
-          <b>Priya Sharma</b>
-          <small>HR</small>
-
-        </button>
-
-      </div>
-
-      <div class="footer">
-        © 2026 CoreHR · Secure people operations
-      </div>
-
-    </div>
-
-  </section>
+    </section>
 
 </div>
 
