@@ -26,10 +26,16 @@ class CoreHrServiceTest {
         e.setDesignation(role);e.setRole(role);e.setManagerId(manager);e.setActive(true);return e;
     }
 
+    private DelegationService directDelegation(){
+        DelegationService service=mock(DelegationService.class);
+        when(service.effectiveApprover(any(Employee.class),anyString())).thenAnswer(invocation->((Employee)invocation.getArgument(0)).getManagerId());
+        return service;
+    }
+
     @Test
     void pendingPasswordCannotAccessMainApplicationAndOldVersionCannotLogin() {
         EmployeeRepository repo=mock(EmployeeRepository.class);
-        AuthService auth=new AuthService(mock(AuthRepository.class),repo,mock(PasswordEncoder.class),mock(EmailService.class),mock(ActivityService.class));
+        AuthService auth=new AuthService(mock(AuthRepository.class),repo,mock(PasswordEncoder.class),mock(EmailService.class),mock(ActivityService.class),mock(LifecycleRepository.class));
         Employee e=employee(2,"EMPLOYEE",1);e.setPasswordResetPending(true);
         when(repo.findByEmail(e.getEmail())).thenReturn(e);
         EmployeePrincipal principal=new EmployeePrincipal(e,"dummy");
@@ -43,7 +49,7 @@ class CoreHrServiceTest {
     @Test
     void directReportsAndSelfReportingCannotBeChangedByCreatingCycle() {
         EmployeeRepository repo=mock(EmployeeRepository.class);
-        EmployeeService service=new EmployeeService(repo,mock(EmailService.class),mock(PasswordEncoder.class),mock(ActivityService.class));
+        EmployeeService service=new EmployeeService(repo,mock(EmailService.class),mock(PasswordEncoder.class),mock(ActivityService.class),mock(LifecycleRepository.class),mock(DelegationRepository.class));
         Employee admin=employee(1,"SUPER_ADMIN",null),manager=employee(2,"MANAGER",1);
         when(repo.findById(10,1)).thenReturn(admin);
         when(repo.findById(10,2)).thenReturn(manager);
@@ -78,7 +84,7 @@ class CoreHrServiceTest {
         EmployeeService employees=mock(EmployeeService.class);
         ActivityService activity=mock(ActivityService.class);
         EmployeeRepository employeeRepo=mock(EmployeeRepository.class);
-        WorkflowService service=new WorkflowService(repo,employeeRepo,employees,activity,mock(ActivityRepository.class));
+        WorkflowService service=new WorkflowService(repo,employeeRepo,employees,activity,mock(ActivityRepository.class),directDelegation(),mock(PayrollRepository.class));
         Employee owner=employee(3,"EMPLOYEE",2),manager=employee(2,"MANAGER",1),hr=employee(1,"HR",null);
         when(employees.lockAndCheck(manager)).thenReturn(manager);
         when(employees.lockAndCheck(hr)).thenReturn(hr);
@@ -101,7 +107,7 @@ class CoreHrServiceTest {
     void overlapAndPendingReservationsAreCheckedBeforeInsert() {
         WorkflowRepository repo=mock(WorkflowRepository.class);
         EmployeeService employees=mock(EmployeeService.class);
-        WorkflowService service=new WorkflowService(repo,mock(EmployeeRepository.class),employees,mock(ActivityService.class),mock(ActivityRepository.class));
+        WorkflowService service=new WorkflowService(repo,mock(EmployeeRepository.class),employees,mock(ActivityService.class),mock(ActivityRepository.class),directDelegation(),mock(PayrollRepository.class));
         Employee owner=employee(3,"EMPLOYEE",2),manager=employee(2,"MANAGER",1);
         when(employees.lockAndCheck(owner)).thenReturn(owner);
         when(employees.get(10,2)).thenReturn(manager);
@@ -120,7 +126,7 @@ class CoreHrServiceTest {
     void wrongManagerCannotApproveExpenseAndOnlyHRCanReimburse() {
         WorkflowRepository repo=mock(WorkflowRepository.class);
         EmployeeService employees=mock(EmployeeService.class);
-        WorkflowService service=new WorkflowService(repo,mock(EmployeeRepository.class),employees,mock(ActivityService.class),mock(ActivityRepository.class));
+        WorkflowService service=new WorkflowService(repo,mock(EmployeeRepository.class),employees,mock(ActivityService.class),mock(ActivityRepository.class),directDelegation(),mock(PayrollRepository.class));
         Employee owner=employee(3,"EMPLOYEE",2),wrong=employee(4,"MANAGER",1);
         when(employees.lockAndCheck(wrong)).thenReturn(wrong);
         when(employees.get(10,3)).thenReturn(owner);

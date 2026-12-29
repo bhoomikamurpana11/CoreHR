@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import { ArrowRight, Building2, Mail, LockKeyhole, ShieldCheck, Check, LoaderCircle, LogOut, LayoutDashboard, Users, Network, CalendarDays, Wallet, Bell, FileText, ScrollText, UserRound } from 'lucide-react';
+import { ArrowRight, Building2, Mail, LockKeyhole, ShieldCheck, Check, LoaderCircle, LogOut, LayoutDashboard, Users, Network, CalendarDays, Wallet, Bell, FileText, ScrollText, UserRound, ClipboardList, Laptop, Calculator, ChartNoAxesCombined, MessageCircle, UsersRound } from 'lucide-react';
 import { api, login, registerCompany, validateCompany } from './api.js';
 import { Dashboard, Employees, OrganizationChart, Workflows, Notifications, Audit, Payslips, Profile } from './Portal.jsx';
+import { Lifecycle, Assets, Payroll, Analytics, Delegations, Assistant } from './AdvancedPortal.jsx';
 
 export function Brand() {
-  return <div className="brand" aria-label="CoreHR"><span className="brand-mark" aria-hidden="true"><span/><span/><span/><span/></span><span>core<span className="brand-accent">hr.</span></span></div>;
+  return <div className="brand" aria-label="Hirearchy"><span className="brand-mark" aria-hidden="true"><span/><span/><span/><span/></span><span>hire<span className="brand-accent">archy.</span></span></div>;
 }
 export function Notice({error, message}) {
   return error ? <div className="request-error" role="alert">{error}</div> : message ? <div className="success-note" role="status">{message}</div> : null;
@@ -36,7 +37,7 @@ function AuthScreen({user,onLogin,onLogout}) {
     }catch(e){setError(e.message);}finally{setBusy(false);}
   }
   function switchMode(){setMode(register?'login':'register');setMessage('');setError('');setPassword('');}
-  return <main className="page"><aside className="intro"><Brand/><div className="intro-content"><div className="intro-line"/><h1>People first.<br/>Work better<span className="accent">.</span></h1><p>Manage your people, processes and workplace in one connected portal.</p></div><div className="artwork" aria-hidden="true"><div className="orb orb-one"/><div className="orb orb-two"/><div className="orb orb-three"/><div className="art-grid"/></div><footer className="intro-footer">CoreHR · People operations</footer></aside>
+  return <main className="page"><aside className="intro"><Brand/><div className="intro-content"><div className="intro-line"/><h1>People first.<br/>Work better<span className="accent">.</span></h1><p>Manage your people, processes and workplace in one connected portal.</p></div><div className="artwork" aria-hidden="true"><div className="orb orb-one"/><div className="orb orb-two"/><div className="orb orb-three"/><div className="art-grid"/></div><footer className="intro-footer">Hirearchy · People operations</footer></aside>
   <section className="workspace"><div className="mobile-brand"><Brand/></div><div className="registration">
     <header className="form-header"><span className="form-icon">{pending?<LockKeyhole/>:register?<Building2/>:<ShieldCheck/>}</span><h2>{pending?'Activate your account':register?'Register your company':'Welcome back'}</h2><p className="subtitle">{pending?'Set a new password before accessing your dashboard.':register?'Create your organization and its initial Super Admin account.':'Sign in using the email and password provided by your organization.'}</p></header>
     <form onSubmit={submit}>
@@ -48,11 +49,13 @@ function AuthScreen({user,onLogin,onLogout}) {
       <button className="primary" disabled={busy}>{busy?<LoaderCircle className="spin"/>:pending?'Activate account':register?'Register company':'Sign in'}{!busy&&<ArrowRight size={18}/>}</button>
     </form>
     {pending?<div className="auth-links"><button className="text-button" onClick={async()=>{try{await api('/auth/reset-reminder',{method:'POST'});setMessage('Reminder email sent.');setError('');}catch(e){setError(e.message);}}}>Send reset reminder</button><button className="text-button" onClick={onLogout}>Sign out</button></div>:<div className="auth-links">{register?'Already registered?':'New organization?'} <button className="text-button" onClick={switchMode}>{register?'Sign in':'Register company'}</button></div>}
-  </div><footer className="workspace-footer">CoreHR · Secure access</footer></section></main>;
+  </div><footer className="workspace-footer">Hirearchy · Secure access</footer></section></main>;
 }
 const items=[
   ['dashboard','Overview',LayoutDashboard],['profile','My profile',UserRound],['employees','Employees',Users,'team'],['organization','Organization chart',Network,'admin'],
-  ['leaves','Leave management',CalendarDays],['expenses','Expense claims',Wallet],['notifications','Notifications',Bell],['payslips','Payslips',FileText],['audit','Audit trail',ScrollText,'admin']
+  ['leaves','Leave management',CalendarDays],['expenses','Expense claims',Wallet],['delegations','Approval delegation',UsersRound,'team'],
+  ['lifecycle','Employee lifecycle',ClipboardList,'admin'],['my-lifecycle','My lifecycle',ClipboardList],['assets','Assets',Laptop],['payroll','Payroll',Calculator],['payslips','Payslips',FileText],
+  ['analytics','Workforce analytics',ChartNoAxesCombined,'admin'],['assistant','HR assistant',MessageCircle],['notifications','Notifications',Bell],['audit','Audit trail',ScrollText,'admin']
 ];
 export default function App(){
   const [user,setUser]=useState(null),[loading,setLoading]=useState(true),[page,setPage]=useState('dashboard'),[error,setError]=useState('');
@@ -73,7 +76,9 @@ export default function App(){
     dashboard:<Dashboard user={user} admin={admin} team={team} go={setPage}/>,
     profile:<Profile user={user}/>,employees:<Employees user={user} admin={admin}/>,organization:<OrganizationChart/>,
     leaves:<Workflows kind="leaves" user={user} admin={admin} team={team}/>,expenses:<Workflows kind="expenses" user={user} admin={admin} team={team}/>,
-    notifications:<Notifications/>,payslips:<Payslips admin={admin}/>,audit:<Audit/>
+    notifications:<Notifications/>,payslips:<Payslips admin={admin}/>,audit:<Audit/>,
+    lifecycle:<Lifecycle adminMode={true} user={user}/>,'my-lifecycle':<Lifecycle adminMode={false} user={user}/>,
+    assets:<Assets admin={admin}/>,payroll:<Payroll admin={admin}/>,analytics:<Analytics/>,delegations:<Delegations admin={admin} user={user}/>,assistant:<Assistant admin={admin} go={setPage}/>
   };
   return <div className="portal">
     <aside className="sidebar"><Brand/><div className="org-label"><Building2 size={17}/><span>{user.companyName}</span></div><nav>{nav.map(([id,label,Icon])=><button key={id} className={page===id?'nav-item selected':'nav-item'} onClick={()=>setPage(id)}><Icon size={19}/>{label}</button>)}</nav>

@@ -31,6 +31,7 @@ dependencies {
 
 	// Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-mail
 	implementation("org.springframework.boot:spring-boot-starter-mail")
+    implementation("org.apache.pdfbox:pdfbox:3.0.5")
 
 	// Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-security
 	implementation("org.springframework.boot:spring-boot-starter-security")

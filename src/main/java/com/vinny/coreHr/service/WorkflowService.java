@@ -20,12 +20,45 @@ public class WorkflowService {
     private final EmployeeService employees;
     private final ActivityService activity;
     private final ActivityRepository activityRepository;
-    public WorkflowService(WorkflowRepository repository,EmployeeRepository employeeRepository,EmployeeService employees,ActivityService activity,ActivityRepository activityRepository){
-        this.repository=repository;this.employeeRepository=employeeRepository;this.employees=employees;this.activity=activity;this.activityRepository=activityRepository;
+    private final DelegationService delegation;
+    private final PayrollRepository payroll;
+    public WorkflowService(WorkflowRepository repository,EmployeeRepository employeeRepository,EmployeeService employees,ActivityService activity,ActivityRepository activityRepository,DelegationService delegation,PayrollRepository payroll){
+        this.repository=repository;this.employeeRepository=employeeRepository;this.employees=employees;this.activity=activity;this.activityRepository=activityRepository;this.delegation=delegation;this.payroll=payroll;
     }
     public Map<String,Object> balances(Employee actor){return repository.balances(actor.getId());}
-    public List<LeaveRequest> leaves(Employee actor,boolean own){return repository.leaves(actor,own);}
-    public List<ExpenseClaim> expenses(Employee actor,boolean own){return repository.expenses(actor,own);}
+    public List<LeaveRequest> leaves(Employee actor,boolean own){
+        Map<Integer,LeaveRequest> rows=new LinkedHashMap<>();
+        for(LeaveRequest l:repository.leaves(actor,own))rows.put(l.getId(),l);
+        if(!own){
+            for(int managerId:delegation.delegators(actor,"LEAVE"))
+                for(LeaveRequest l:repository.delegatedLeaves(actor.getCompanyId(),managerId)){
+                    Employee owner=employees.get(actor.getCompanyId(),l.getEmployeeId());
+                    if(Objects.equals(delegation.effectiveApprover(owner,"LEAVE"),actor.getId())&&owner.getId()!=actor.getId())rows.put(l.getId(),l);
+                }
+        }
+        List<LeaveRequest> result=new ArrayList<>(rows.values());
+        for(LeaveRequest l:result)if("PENDING".equals(l.getStatus()))l.setApproverId(delegation.effectiveApprover(employees.get(actor.getCompanyId(),l.getEmployeeId()),"LEAVE"));
+        result.sort(Comparator.comparingInt(LeaveRequest::getId).reversed());
+        return result;
+    }
+    public List<ExpenseClaim> expenses(Employee actor,boolean own){
+        Map<Integer,ExpenseClaim> rows=new LinkedHashMap<>();
+        for(ExpenseClaim x:repository.expenses(actor,own))rows.put(x.getId(),x);
+        if(!own){
+            for(int managerId:delegation.delegators(actor,"EXPENSE"))
+                for(ExpenseClaim x:repository.delegatedExpenses(actor.getCompanyId(),managerId)){
+                    Employee owner=employees.get(actor.getCompanyId(),x.getEmployeeId());
+                    if(Objects.equals(delegation.effectiveApprover(owner,"EXPENSE"),actor.getId())&&owner.getId()!=actor.getId())rows.put(x.getId(),x);
+                }
+        }
+        List<ExpenseClaim> result=new ArrayList<>(rows.values());
+        for(ExpenseClaim x:result){
+            if("SUBMITTED".equals(x.getStatus()))x.setApproverId(delegation.effectiveApprover(employees.get(actor.getCompanyId(),x.getEmployeeId()),"EXPENSE"));
+            if("HR_APPROVED".equals(x.getStatus()))x.setPayrollReserved(payroll.reservedExpense(x.getId()));
+        }
+        result.sort(Comparator.comparingInt(ExpenseClaim::getId).reversed());
+        return result;
+    }
     private Employee manager(Employee employee){
         if(employee.getManagerId()==null)throw new IllegalArgumentException("Assign a reporting manager before submitting a request.");
         Employee manager=employees.get(employee.getCompanyId(),employee.getManagerId());
@@ -36,13 +69,19 @@ public class WorkflowService {
     public LeaveRequest apply(Employee actor,LeaveRequestDTO dto){
         actor=employees.lockAndCheck(actor);
         Employee manager=manager(actor);
+        Integer approver=delegation.effectiveApprover(actor,"LEAVE");
+        if(approver!=null)manager=employees.get(actor.getCompanyId(),approver);
         String type=AuthService.required(dto.getLeaveType(),20,"Leave type").toUpperCase(Locale.ROOT);
-        if(!List.of("CASUAL","SICK","EARNED").contains(type))throw new IllegalArgumentException("Choose Casual, Sick or Earned leave.");
+        if(!List.of("CASUAL","SICK","EARNED","UNPAID").contains(type))throw new IllegalArgumentException("Choose Casual, Sick, Earned or Unpaid leave.");
         dto.setLeaveType(type);dto.setReason(AuthService.required(dto.getReason(),1000,"Reason"));
         if(dto.getStartDate()==null||dto.getEndDate()==null||dto.getEndDate().isBefore(dto.getStartDate()))throw new IllegalArgumentException("Invalid leave date range.");
         long days=ChronoUnit.DAYS.between(dto.getStartDate(),dto.getEndDate())+1;
-        int balance=((Number)repository.balances(actor.getId()).get(type.toLowerCase(Locale.ROOT))).intValue();
-        if(days>balance-repository.reserved(actor.getId(),type))throw new IllegalArgumentException("Insufficient available leave (including pending requests).");
+        if("UNPAID".equals(type)&&payroll.closedPeriodForLeave(actor.getCompanyId(),dto.getStartDate(),dto.getEndDate()))throw new ApiException(409,"An overlapping payroll period is finalised. Contact HR for corrections.");
+        if(!"UNPAID".equals(type)){
+            int balance=((Number)repository.balances(actor.getId()).get(type.toLowerCase(Locale.ROOT))).intValue();
+            if(days>balance-repository.reserved(actor.getId(),type))throw new IllegalArgumentException("Insufficient available leave (including pending requests).");
+        }
+        if(days>366)throw new IllegalArgumentException("A leave request cannot exceed 366 calendar days.");
         if(repository.overlaps(actor.getId(),dto.getStartDate(),dto.getEndDate()))throw new ApiException(409,"Leave dates overlap an existing request.");
         int id=repository.insertLeave(actor.getId(),dto,(int)days);
         activity.audit(actor,"LEAVE_SUBMITTED","LEAVE",id,null,"PENDING");
@@ -56,7 +95,8 @@ public class WorkflowService {
         Employee owner=employees.get(actor.getCompanyId(),leave.getEmployeeId());
         String previous=leave.getStatus();
         String next=transition(actor,owner,previous,dto,"PENDING",false);
-        if("HR_APPROVED".equals(next)&&!repository.deduct(owner.getId(),leave.getLeaveType(),leave.getDays()))throw new ApiException(409,"Insufficient leave balance.");
+        if("HR_APPROVED".equals(next)&&"UNPAID".equals(leave.getLeaveType())&&payroll.closedPeriodForLeave(actor.getCompanyId(),leave.getStartDate(),leave.getEndDate()))throw new ApiException(409,"Payroll for the leave period is finalised.");
+        if("HR_APPROVED".equals(next)&&!"UNPAID".equals(leave.getLeaveType())&&!repository.deduct(owner.getId(),leave.getLeaveType(),leave.getDays()))throw new ApiException(409,"Insufficient leave balance.");
         if(!repository.updateLeave(id,previous,next))throw new ApiException(409,"Leave was already processed.");
         recordDecision(actor,owner,"LEAVE",id,previous,next,dto);
         return repository.leave(actor.getCompanyId(),id);
@@ -64,11 +104,13 @@ public class WorkflowService {
     @Transactional(rollbackFor=IOException.class)
     public ExpenseClaim submitExpense(Employee actor,ExpenseRequestDTO dto,MultipartFile receipt)throws IOException{
         actor=employees.lockAndCheck(actor);Employee manager=manager(actor);
+        Integer approver=delegation.effectiveApprover(actor,"EXPENSE");
+        if(approver!=null)manager=employees.get(actor.getCompanyId(),approver);
         dto.setCategory(AuthService.required(dto.getCategory(),100,"Category"));dto.setDescription(AuthService.required(dto.getDescription(),1000,"Description"));
         if(dto.getAmount()==null||dto.getAmount().signum()<=0||dto.getAmount().scale()>2||dto.getAmount().compareTo(new BigDecimal("9999999999.99"))>0)
             throw new IllegalArgumentException("Enter a positive amount with at most two decimals.");
         if(dto.getExpenseDate()==null||dto.getExpenseDate().isAfter(LocalDate.now()))throw new IllegalArgumentException("Expense date cannot be in the future.");
-        StoredFile file=receipt==null||receipt.isEmpty()?null:validateFile(receipt,false);
+        StoredFile file=receipt==null||receipt.isEmpty()?null:FileValidation.validateFile(receipt,false);
         int id=repository.insertExpense(actor.getId(),dto,file);
         activity.audit(actor,"EXPENSE_SUBMITTED","EXPENSE",id,null,"SUBMITTED");
         activity.notify(actor,"Expense #"+id+" submitted.",true);activity.notify(manager,actor.getName()+" submitted expense #"+id+".",true);
@@ -80,7 +122,9 @@ public class WorkflowService {
         ExpenseClaim claim=repository.expense(actor.getCompanyId(),id);if(claim==null)throw new ApiException(404,"Expense not found.");
         Employee owner=employees.get(actor.getCompanyId(),claim.getEmployeeId());
         String previous=claim.getStatus(),next=transition(actor,owner,previous,dto,"SUBMITTED",true);
+        if("REIMBURSED".equals(next)&&payroll.reservedExpense(id))throw new ApiException(409,"This claim is reserved for finalised payroll. Mark the payroll paid instead.");
         if(!repository.updateExpense(id,previous,next))throw new ApiException(409,"Expense was already processed.");
+        if("REIMBURSED".equals(next))payroll.payment(actor.getCompanyId(),id,claim.getAmount(),"MANUAL",dto.getReason()==null?null:dto.getReason().substring(0,Math.min(100,dto.getReason().length())),actor.getId());
         recordDecision(actor,owner,"EXPENSE",id,previous,next,dto);
         return repository.expense(actor.getCompanyId(),id);
     }
@@ -91,7 +135,7 @@ public class WorkflowService {
         if(dto.getReason()!=null&&dto.getReason().length()>500)throw new IllegalArgumentException("Reason must be at most 500 characters.");
         if("REJECT".equals(action))AuthService.required(dto.getReason(),500,"Rejection reason");
         if(previous.equals(initial)){
-            if(!Objects.equals(owner.getManagerId(),actor.getId())||"EMPLOYEE".equals(actor.getRole()))throw new ApiException(403,"Only the reporting manager can act at this stage.");
+            if(!Objects.equals(delegation.effectiveApprover(owner,expense?"EXPENSE":"LEAVE"),actor.getId())||"EMPLOYEE".equals(actor.getRole()))throw new ApiException(403,"Only the current authorised approver can act at this stage.");
             if("APPROVE".equals(action))return "MANAGER_APPROVED";
             if("REJECT".equals(action))return "MANAGER_REJECTED";
         }else if("MANAGER_APPROVED".equals(previous)){
@@ -106,7 +150,8 @@ public class WorkflowService {
     }
     private void recordDecision(Employee actor,Employee owner,String type,int id,String previous,String next,DecisionDTO dto){
         String reason=dto.getReason()==null||dto.getReason().isBlank()?"":" — "+dto.getReason().trim();
-        activity.audit(actor,type+"_"+next,type,id,previous,next+reason);
+        String delegationNote=next.startsWith("MANAGER_")&&!Objects.equals(owner.getManagerId(),actor.getId())?" (delegated from manager "+owner.getManagerId()+")":"";
+        activity.audit(actor,type+"_"+next,type,id,previous,next+reason+delegationNote);
         activity.notify(owner,type+" #"+id+": "+next.replace('_',' ')+reason,true);
         if("MANAGER_APPROVED".equals(next)){
             for(Employee hr:employeeRepository.list(actor.getCompanyId(),null,null,null,null,null)){
@@ -114,21 +159,24 @@ public class WorkflowService {
             }
         }
     }
-    private void canView(Employee actor,int ownerId){
+    private void canView(Employee actor,int ownerId,String type,String status){
         Employee owner=employees.get(actor.getCompanyId(),ownerId);
-        if(actor.getId()!=ownerId&&!AuthService.admin(actor)&&!("MANAGER".equals(actor.getRole())&&Objects.equals(owner.getManagerId(),actor.getId())))
+        boolean originalManager="MANAGER".equals(actor.getRole())&&Objects.equals(owner.getManagerId(),actor.getId());
+        boolean delegated="MANAGER".equals(actor.getRole())&&("PENDING".equals(status)||"SUBMITTED".equals(status))
+            &&Objects.equals(delegation.effectiveApprover(owner,type),actor.getId());
+        if(actor.getId()!=ownerId&&!AuthService.admin(actor)&&!originalManager&&!delegated)
             throw new ApiException(403,"You cannot access this record.");
     }
     public List<Map<String,Object>> history(Employee actor,String type,int id){
         if("LEAVE".equals(type)){
-            LeaveRequest l=repository.leave(actor.getCompanyId(),id);if(l==null)throw new ApiException(404,"Leave not found.");canView(actor,l.getEmployeeId());
+            LeaveRequest l=repository.leave(actor.getCompanyId(),id);if(l==null)throw new ApiException(404,"Leave not found.");canView(actor,l.getEmployeeId(),"LEAVE",l.getStatus());
         }else if("EXPENSE".equals(type)){
-            ExpenseClaim e=repository.expense(actor.getCompanyId(),id);if(e==null)throw new ApiException(404,"Expense not found.");canView(actor,e.getEmployeeId());
+            ExpenseClaim e=repository.expense(actor.getCompanyId(),id);if(e==null)throw new ApiException(404,"Expense not found.");canView(actor,e.getEmployeeId(),"EXPENSE",e.getStatus());
         }else throw new IllegalArgumentException("Unknown record type.");
         return activityRepository.history(actor.getCompanyId(),type,id);
     }
     public StoredFile receipt(Employee actor,int id){
-        ExpenseClaim e=repository.expense(actor.getCompanyId(),id);if(e==null)throw new ApiException(404,"Expense not found.");canView(actor,e.getEmployeeId());
+        ExpenseClaim e=repository.expense(actor.getCompanyId(),id);if(e==null)throw new ApiException(404,"Expense not found.");canView(actor,e.getEmployeeId(),"EXPENSE",e.getStatus());
         StoredFile file=repository.receipt(id);if(file==null)throw new ApiException(404,"No receipt attached.");return file;
     }
     public List<Map<String,Object>> payslips(Employee actor){return repository.payslips(actor.getId());}
@@ -140,21 +188,8 @@ public class WorkflowService {
         actor=employees.lockAndCheck(actor);AuthService.requireAdmin(actor);
         Employee owner=employees.get(actor.getCompanyId(),employeeId);
         if(month==null||month.getDayOfMonth()!=1)throw new IllegalArgumentException("Choose a valid pay month.");
-        int id=repository.savePayslip(employeeId,month,validateFile(file,true));
+        int id=repository.savePayslip(employeeId,month,FileValidation.validateFile(file,true));
         activity.audit(actor,"PAYSLIP_PUBLISHED","PAYSLIP",id,null,"Employee "+employeeId+" month "+month);
         activity.notify(owner,"Payslip for "+month+" is available.",true);
-    }
-    private StoredFile validateFile(MultipartFile file,boolean pdfOnly)throws IOException{
-        if(file.isEmpty()||file.getSize()>5*1024*1024)throw new IllegalArgumentException("File must be between 1 byte and 5 MB.");
-        byte[] b=file.getBytes();String type=null;
-        if(b.length>=5&&b[0]=='%'&&b[1]=='P'&&b[2]=='D'&&b[3]=='F'&&b[4]=='-')type="application/pdf";
-        else if(!pdfOnly&&b.length>=8&&(b[0]&255)==137&&b[1]=='P'&&b[2]=='N'&&b[3]=='G'&&b[4]==13&&b[5]==10&&b[6]==26&&b[7]==10)type="image/png";
-        else if(!pdfOnly&&b.length>=3&&(b[0]&255)==255&&(b[1]&255)==216&&(b[2]&255)==255)type="image/jpeg";
-        if(type==null)throw new IllegalArgumentException(pdfOnly?"Upload a PDF.":"Upload a PDF, PNG or JPEG.");
-        String name=file.getOriginalFilename()==null?"attachment":file.getOriginalFilename().replaceAll("[^a-zA-Z0-9._-]","_");
-        if(name.length()>200)name=name.substring(0,200);
-        String extension=type.equals("application/pdf")?".pdf":type.equals("image/png")?".png":".jpg";
-        if(!name.toLowerCase(Locale.ROOT).endsWith(extension))name+=extension;
-        return new StoredFile(name,type,b);
     }
 }

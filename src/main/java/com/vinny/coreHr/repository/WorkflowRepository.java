@@ -40,6 +40,12 @@ public class WorkflowRepository {
     public List<ExpenseClaim> expenses(Employee actor,boolean own){
         List<Object> args=new ArrayList<>();return jdbc.query(EXPENSE+scope(actor,own,args)+" ORDER BY x.id DESC",expenseMapper,args.toArray());
     }
+    public List<LeaveRequest> delegatedLeaves(int companyId,int managerId){
+        return jdbc.query(LEAVE+" WHERE e.company_id=? AND e.manager_id=? AND l.status='PENDING' ORDER BY l.id DESC",leaveMapper,companyId,managerId);
+    }
+    public List<ExpenseClaim> delegatedExpenses(int companyId,int managerId){
+        return jdbc.query(EXPENSE+" WHERE e.company_id=? AND e.manager_id=? AND x.status='SUBMITTED' ORDER BY x.id DESC",expenseMapper,companyId,managerId);
+    }
     public LeaveRequest leave(int companyId,int id){
         List<LeaveRequest> list=jdbc.query(LEAVE+" WHERE e.company_id=? AND l.id=?",leaveMapper,companyId,id);return list.isEmpty()?null:list.get(0);
     }

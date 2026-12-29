@@ -23,7 +23,7 @@ export async function registerCompany(company, fetcher) {
       body: JSON.stringify({ name: company.name.trim(), email: company.email.trim() }),
     });
   } catch {
-    throw new ApiError('Unable to reach CoreHR. Check that the backend is running and your connection is available.', 0);
+    throw new ApiError('Unable to reach Hirearchy. Check that the backend is running and your connection is available.', 0);
   }
 
   let result;
@@ -34,7 +34,7 @@ export async function registerCompany(company, fetcher) {
   }
   if (!response.ok) {
     const fallback = response.status >= 500
-      ? 'CoreHR is temporarily unavailable. Please try again later.'
+      ? 'Hirearchy is temporarily unavailable. Please try again later.'
       : 'Registration could not be completed. Please check your details and try again.';
     throw new ApiError(typeof result?.body === 'string' && result.body ? result.body : fallback, response.status);
   }
@@ -82,7 +82,7 @@ export async function api(path, options = {}) {
     return content ? JSON.parse(content) : null;
   } catch (error) {
     if (error instanceof ApiError) throw error;
-    throw new ApiError('Unable to reach CoreHR or read the server response. Check the backend.', 0);
+    throw new ApiError('Unable to reach Hirearchy or read the server response. Check the backend.', 0);
   }
 }
 export async function login(email, password) {

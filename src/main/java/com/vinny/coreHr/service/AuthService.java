@@ -19,8 +19,9 @@ public class AuthService {
     private final PasswordEncoder encoder;
     private final EmailService emailService;
     private final ActivityService activity;
-    public AuthService(AuthRepository authRepository,EmployeeRepository employees,PasswordEncoder encoder,EmailService emailService,ActivityService activity){
-        this.authRepository=authRepository;this.employees=employees;this.encoder=encoder;this.emailService=emailService;this.activity=activity;
+    private final LifecycleRepository lifecycle;
+    public AuthService(AuthRepository authRepository,EmployeeRepository employees,PasswordEncoder encoder,EmailService emailService,ActivityService activity,LifecycleRepository lifecycle){
+        this.authRepository=authRepository;this.employees=employees;this.encoder=encoder;this.emailService=emailService;this.activity=activity;this.lifecycle=lifecycle;
     }
     public static String validEmail(String email){
         email=email==null?"":email.trim().toLowerCase(Locale.ROOT);
@@ -56,6 +57,7 @@ public class AuthService {
         admin.setEmail(email);admin.setPhone("");admin.setDepartment("Administration");admin.setDesignation("Super Admin");
         String temporary=emailService.generatePassword();
         int id=employees.create(companyId,admin,employees.roleId("SUPER_ADMIN"),encoder.encode(temporary));
+        lifecycle.initialize(companyId,id,true);
         Employee created=employees.findById(companyId,id);
         activity.audit(created,"ORGANIZATION_REGISTERED","EMPLOYEE",id,null,"SUPER_ADMIN");
         activity.notify(created,"Account created. Reset your temporary password to activate.",false);
@@ -91,6 +93,6 @@ public class AuthService {
     public void remind(Authentication authentication){
         Employee e=current(authentication,true);
         if(!e.isPasswordResetPending())throw new ApiException(400,"Your account is already active.");
-        emailService.send(e.getEmail(),"CoreHR: Password reset reminder","Please sign in using your temporary credentials and reset your password.");
+        emailService.send(e.getEmail(),"Hirearchy: Password reset reminder","Please sign in using your temporary credentials and reset your password.");
     }
 }

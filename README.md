@@ -2,6 +2,8 @@
 
 This is an extension of your original CoreHR project, not a new application. It retains the original package, Gradle setup, registration URL, companies table, mail configuration, React/Vite stack and green/cream design.
 
+> **Already running CoreHR?** Start with [V2_UPGRADE.md](V2_UPGRADE.md) for the non-destructive database upgrade, new feature walkthroughs and actual verification status. The original features and setup reference below are retained.
+
 ## 1. What changed from the original
 
 The provided initial schema contained only `companies(company_id, company_name, email)`. The original AuthService sent a randomly generated password but never stored it. There was no employee table, login, password reset, role authorization or HR module. The supplied Expense Tracker demonstrated Spring Security form login, BCrypt, UserDetailsService, JdbcTemplate, RowMapper, generated IDs, prepared statements and CSV row-level results. The implementation uses these same ideas.
@@ -89,7 +91,7 @@ Account creation is recorded in the audit table and employees.created_at; passwo
 ### Phase 3 — Leave and reimbursement
 - `WorkflowRepository`: explicit insert/select/update SQL, model RowMappers, parameterized filters and conditional status updates.
 - `WorkflowService.apply()`: checks date range/type/reason, leave balance less pending reservations, and overlapping outstanding/approved leaves. Days are inclusive calendar days (weekend/holiday policy not specified). Initial balances are sample defaults: Casual 12, Sick 10, Earned 15; configure these before using the portal in real operations.
-- `decideLeave()`: only the reporting manager approves/rejects PENDING requests; HR/Super Admin acts on MANAGER_APPROVED. HR approval and leave balance deduction are atomic. Rejecting at either step does not deduct balance.
+- `decideLeave()`: the reporting manager (or their currently authorised delegate) approves/rejects PENDING requests; HR/Super Admin acts on MANAGER_APPROVED. HR approval and leave balance deduction are atomic. Rejecting at either step does not deduct balance.
 - `submitExpense()`: uses BigDecimal, validates date/amount, accepts optional PDF/PNG/JPEG receipts up to 5 MB. Binary files are stored in MySQL and downloaded only after authorization. The basis of file type validation is a basic signature check, not malware scanning.
 - `decideExpense()`: SUBMITTED -> MANAGER_APPROVED -> HR_APPROVED -> REIMBURSED. Reject at manager or HR stage. The reimbursed status records a completed payment; it does not transfer money.
 - `transition()`: verifies the user and exact current status; self-approval is prohibited. Reporting-manager assignments are evaluated at approval time. A root employee without a manager must be assigned one before submitting a request; a HR/Super Admin who is also the direct manager may perform the manager and HR stages separately (audit records distinguish both). A stricter separation-of-duties policy can be added later.
@@ -99,7 +101,7 @@ Account creation is recorded in the audit table and employees.created_at; passwo
 - `DashboardService.dashboard()` returns the user's own balance/requests or scoped organizational/team counts. HR/Admin see all employees and company workflows; managers see direct reports; employees only their own workflows.
 - `WorkflowService.history()` authorizes the request owner, assigned manager or HR/Admin before returning audit entries.
 - `ActivityRepository` stores alerts and audit history. Employees can mark only their own notifications as read. HR/Super Admin can read organization audit logs.
-- `publishPayslip()` lets HR/Super Admin upload PDF payslips for a selected employee and month. Employees can download only their own payslips. Payroll generation/calculation is outside this scope.
+- `publishPayslip()` lets HR/Super Admin upload PDF payslips for a selected employee and month. Employees can download only their own payslips. V2 also generates calculated payroll PDFs in the same table; see V2_UPGRADE.md.
 - Credential email plus reset reminder is available; reminder is user-triggered from the password activation screen, not a scheduled background job. Other submission/approval/rejection/reimbursement and payslip notifications are sent via existing SMTP and written to MySQL. Failed non-credential email delivery keeps the in-app notification and logs a warning.
 
 ## 5. REST API reference
@@ -141,7 +143,7 @@ Expense multipart fields: category, amount, expenseDate, description, optional r
 
 ## 6. Testing and verification
 
-Frontend `npm test`: all 10 unit tests passed in the execution environment, covering original registration validation, CSRF/cookie authentication request format, server error propagation and dynamic hierarchy cycle handling. `npm run build` passed. JDK parser also parsed all 42 Java files with zero syntax errors (not a full compilation).
+Original frontend `npm test`: all 10 unit tests passed in the execution environment, covering original registration validation, CSRF/cookie authentication request format, server error propagation and dynamic hierarchy cycle handling. `npm run build` passed. See V2_UPGRADE.md for the latest verification status.
 
 Backend tests included in `src/test/java/com/vinny/coreHr/service/CoreHrServiceTest.java`: password reset gating and old session revocation, self-manager prevention, CSV partial success, final leave deduction, overlap/reservation checks, incorrect manager and expense reimbursement restriction. Run `./gradlew test` (Windows: `.\gradlew.bat test`) with dependencies available and your MySQL configuration. Original Spring context-load test requires a reachable database/configuration.
 
@@ -176,6 +178,6 @@ For Thunder Client session testing: GET /api/auth/csrf first, retain JSESSIONID,
 - Strict reset (no skip), per the current brief; login uses email for all roles.
 - Roles fixed to four access roles; titles/designations model board/CEO/director hierarchy without extra hardcoded reporting levels.
 - New employees get 12/10/15 sample leave days, and leave counts calendar days. No policy accrual or holiday automation yet.
-- INR expense display; no payroll calculation or automated payments.
+- INR expense and V2 payroll display; no automatic bank transfers or statutory tax calculation.
 - Initial credential delivery inside the transaction is deliberately simple. A rare commit failure after SMTP acceptance can leave an unusable email; an enterprise deployment should use a durable outbox/activation token, resend/rate-limit and retry mechanism. Non-credential email is best-effort after commit. No SMTP was actually sent here.
 - SMTP and DB secrets remain environment variables. Do not expose the service publicly before adding rate limiting, reset recovery for active accounts, malware scanning, policy configuration, backup/restore and a production security review. Use the role and tenant checks already implemented and test them on your real MySQL version.

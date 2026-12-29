@@ -27,7 +27,7 @@ public class ActivityService {
         }
     }
     private void send(String address,String message){
-        try{email.send(address,"CoreHR notification",message);}
+        try{email.send(address,"Hirearchy notification",message);}
         catch(org.springframework.mail.MailException e){log.warn("Notification email failed; in-app notification retained");}
     }
 }

@@ -13,7 +13,7 @@ public class EmailService {
     private final SecureRandom random = new SecureRandom();
     public EmailService(JavaMailSender sender){this.sender=sender;}
     public void sendMail(String email,String password) {
-        send(email,"CoreHR: Your temporary credentials","Email: "+email+"\nTemporary password: "+password+"\nSign in and change your password before accessing CoreHR.");
+        send(email,"Hirearchy: Your temporary credentials","Email: "+email+"\nTemporary password: "+password+"\nSign in and change your password before accessing CoreHR.");
     }
     public void send(String email,String subject,String body) {
         SimpleMailMessage message=new SimpleMailMessage();

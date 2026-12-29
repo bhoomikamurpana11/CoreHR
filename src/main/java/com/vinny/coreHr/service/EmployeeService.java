@@ -4,6 +4,8 @@ import com.vinny.coreHr.dto.*;
 import com.vinny.coreHr.exceptions.ApiException;
 import com.vinny.coreHr.model.Employee;
 import com.vinny.coreHr.repository.EmployeeRepository;
+import com.vinny.coreHr.repository.LifecycleRepository;
+import com.vinny.coreHr.repository.DelegationRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,8 +17,10 @@ public class EmployeeService {
     private final EmailService email;
     private final PasswordEncoder encoder;
     private final ActivityService activity;
-    public EmployeeService(EmployeeRepository repository,EmailService email,PasswordEncoder encoder,ActivityService activity){
-        this.repository=repository;this.email=email;this.encoder=encoder;this.activity=activity;
+    private final LifecycleRepository lifecycle;
+    private final DelegationRepository delegations;
+    public EmployeeService(EmployeeRepository repository,EmailService email,PasswordEncoder encoder,ActivityService activity,LifecycleRepository lifecycle,DelegationRepository delegations){
+        this.repository=repository;this.email=email;this.encoder=encoder;this.activity=activity;this.lifecycle=lifecycle;this.delegations=delegations;
     }
     public Employee get(int companyId,int id){
         Employee e=repository.findById(companyId,id);
@@ -83,8 +87,11 @@ public class EmployeeService {
         validate(actor,request,null);allowedRole(actor,request.getRole());
         String temporary=email.generatePassword();
         int id=repository.create(actor.getCompanyId(),request,repository.roleId(request.getRole()),encoder.encode(temporary));
+        lifecycle.initialize(actor.getCompanyId(),id,false);
         Employee e=get(actor.getCompanyId(),id);
         activity.audit(actor,"EMPLOYEE_CREATED","EMPLOYEE",id,null,snapshot(e));
+        activity.audit(actor,"ONBOARDING_CREATED","LIFECYCLE",id,null,"ONBOARDING; four tasks created");
+        activity.notify(e,"Your onboarding checklist is ready.",false);
         activity.notify(e,"Account created. Reset your temporary password to activate.",false);
         // If SMTP fails this row rolls back, including audit and leave balance.
         email.sendMail(e.getEmail(),temporary);
@@ -105,6 +112,7 @@ public class EmployeeService {
         if("EMPLOYEE".equals(request.getRole())&&!repository.list(actor.getCompanyId(),id,null,null,null,null).isEmpty())
             throw new IllegalArgumentException("Reassign direct reports before changing this role.");
         repository.update(actor.getCompanyId(),id,request,repository.roleId(request.getRole()));
+        if(!old.getRole().equals(request.getRole()))delegations.preventOffboardedDelegations(actor.getCompanyId(),id);
         Employee updated=get(actor.getCompanyId(),id);
         activity.audit(actor,"EMPLOYEE_UPDATED","EMPLOYEE",id,snapshot(old),snapshot(updated));
         if(!Objects.equals(old.getManagerId(),updated.getManagerId()))activity.audit(actor,"MANAGER_CHANGED","EMPLOYEE",id,String.valueOf(old.getManagerId()),String.valueOf(updated.getManagerId()));
@@ -115,10 +123,12 @@ public class EmployeeService {
         actor=lockAndCheck(actor);AuthService.requireAdmin(actor);
         Employee old=get(actor.getCompanyId(),id);allowedRole(actor,old.getRole());
         if(id==actor.getId())throw new ApiException(403,"You cannot deactivate your own account.");
+        if(active&&"OFFBOARDED".equals(lifecycle.state(id)))throw new ApiException(409,"Offboarded employees cannot be reactivated. Historical records are retained.");
         if(!active&&!repository.list(actor.getCompanyId(),id,null,null,null,null).isEmpty())
             throw new IllegalArgumentException("Reassign direct reports before deactivation.");
         if(old.isActive()!=active){
             repository.setActive(actor.getCompanyId(),id,active);
+            if(!active)delegations.preventOffboardedDelegations(actor.getCompanyId(),id);
             activity.audit(actor,active?"ACCOUNT_REACTIVATED":"ACCOUNT_DEACTIVATED","EMPLOYEE",id,String.valueOf(old.isActive()),String.valueOf(active));
             activity.notify(old,active?"Your account has been reactivated.":"Your account has been deactivated.",true);
         }
